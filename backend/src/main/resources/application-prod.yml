@@ -1,0 +1,6 @@
+# Production on Render (SPRING_PROFILES_ACTIVE=prod). Every value comes from an environment variable.
+
+spring:
+  mongodb:
+    # No default here: the app refuses to start without the Atlas connection string.
+    uri: ${MONGODB_URI}

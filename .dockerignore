@@ -1,0 +1,10 @@
+.git
+.github
+docs
+**/node_modules
+**/dist
+**/target
+**/.env
+**/.DS_Store
+.idea
+.vscode

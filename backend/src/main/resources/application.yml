@@ -1,0 +1,31 @@
+# Shared settings. Secrets never live here: they come from environment variables
+# (on Render) or from backend/.env (locally, loaded by the local profile).
+
+spring:
+  application:
+    name: make-my-marriage
+  mongodb:
+    # Defaults to the local Docker replica set; the prod profile requires MONGODB_URI.
+    uri: ${MONGODB_URI:mongodb://localhost:27017/makemymarriage?replicaSet=rs0&directConnection=true}
+  data:
+    mongodb:
+      # Indexes are declared on the document classes and created at startup.
+      auto-index-creation: true
+
+server:
+  port: ${PORT:8080}
+  # Render terminates HTTPS in front of the app; trust its X-Forwarded-* headers
+  # so redirect URLs (Google sign-in) are built with https and the right host.
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        secure: true
+        same-site: lax
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

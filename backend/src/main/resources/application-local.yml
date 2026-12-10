@@ -1,0 +1,14 @@
+# Local development: ./mvnw spring-boot:run turns this profile on.
+
+spring:
+  config:
+    # Local secrets (Google client secret, R2 keys) go in backend/.env, which git ignores.
+    # See backend/.env.example.
+    import: optional:file:.env[.properties]
+
+server:
+  servlet:
+    session:
+      cookie:
+        # Local runs use plain http, so the session cookie cannot be Secure.
+        secure: false
