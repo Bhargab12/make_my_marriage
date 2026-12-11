@@ -35,6 +35,7 @@ cd frontend
 npm run dev                          # :5173, proxies to :8080
 npm run lint                         # oxlint
 npm run build                        # tsc -b && vite build
+npm run screenshot -- <url> <out-prefix> [360,1440]   # full-page PNGs per width via installed Chrome; exit 2 on console errors
 
 docker build -t make-my-marriage .   # production image (React built into the jar)
 ```
