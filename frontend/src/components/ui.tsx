@@ -50,11 +50,22 @@ export function SectionHeading({ eyebrow, title, className = '' }: { eyebrow?: s
 }
 
 /** Round avatar with the first letter of a name. */
-export function Avatar({ name, className = 'size-8' }: { name: string; className?: string }) {
+export function Avatar({
+  name,
+  className = 'size-8',
+  small = false,
+}: {
+  name: string
+  className?: string
+  /** Smaller letter, for 24 px avatars. */
+  small?: boolean
+}) {
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex items-center justify-center rounded-full bg-primary-container font-label-lg text-label-lg text-on-primary ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full bg-primary-container text-on-primary ${
+        small ? 'font-label-sm text-label-sm' : 'font-label-lg text-label-lg'
+      } ${className}`}
     >
       {name.trim().charAt(0).toUpperCase()}
     </span>
