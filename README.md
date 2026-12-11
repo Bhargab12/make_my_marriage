@@ -14,7 +14,8 @@ It is one Spring Boot app with the React build inside it, backed by MongoDB and 
 | Folder | What it holds |
 | --- | --- |
 | `backend/` | Spring Boot 4.2, Java 25, Maven. One package per feature under `com.makemymarriage`. |
-| `frontend/` | React with Vite and TypeScript, plain CSS. |
+| `frontend/` | React with Vite and TypeScript, Tailwind CSS. |
+| `design/stitch/` | The Google Stitch designs the pages are built from. |
 | `docs/` | The design documents. |
 | `docker-compose.yml` | Local MongoDB (a single-node replica set). |
 | `Dockerfile` | Builds the React app and the jar into one image for Render. |

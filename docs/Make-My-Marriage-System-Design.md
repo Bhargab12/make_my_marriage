@@ -26,7 +26,7 @@ The browser talks only to the Spring Boot app, except for two direct links: phot
 
 | Component | What it does |
 | --- | --- |
-| React app | All pages, built with Vite and served by Spring Boot. Resizes photos before upload. Shows the pending screen, demo banner and role switcher. |
+| React app | All pages, built with Vite and Tailwind CSS from the Stitch designs in `design/stitch/`, and served by Spring Boot. Resizes photos before upload. Shows the pending screen, demo banner and role switcher. |
 | Security module | Google sign-in, sessions, role checks, the guest approval queue and the demo read-only guard. |
 | Feature modules | One Java package each under `com.makemymarriage`: `user`, `membership` (join, approvals, staff), `wedding`, `events`, `guests`, `rsvp`, `photos`, `expenses`, `tasks`, `wishes`, `publicstream`, `demo`. Each has its own controller, service, repository and model, kept flat in the package. Packages call each other only through service classes. |
 | MongoDB Atlas | All app data and the login sessions. |
@@ -57,7 +57,7 @@ Every document also has `createdAt`, and the ones people edit have `updatedAt`. 
 
 ## Sign-in, roles and guest approval
 
-Every request except the sign-in page, the public stream page and static files needs a Google session, and every API call checks the caller's role and approval status on the server.
+Every request except the landing page, the sign-in page, the public stream page and static files needs a Google session, and every API call checks the caller's role and approval status on the server.
 
 **Sign-in.** Spring Security's `oauth2Login` handles the Google redirect. On success, a handler upserts the `users` document by Google `sub` and keeps a server session (cookie `JSESSIONID`, `HttpOnly`, `Secure`, `SameSite=Lax`). Sessions are stored in MongoDB with Spring Session, so a Render restart does not sign everyone out. CSRF protection stays on, using a cookie token that React sends back in a header.
 
@@ -143,7 +143,7 @@ Validation uses Jakarta Bean Validation on request bodies (for example `@Positiv
 
 A push to `main` on GitHub makes Render build one Docker image and replace the running app, with no manual steps.
 
-**Repository layout.** One repo: `backend/` (Spring Boot 4, Maven, Java 25, base package `com.makemymarriage`), `frontend/` (React with Vite and TypeScript, plain CSS), `docs/`, a `docker-compose.yml` for local MongoDB, a `Dockerfile` at the root and a `README` with local setup.
+**Repository layout.** One repo: `backend/` (Spring Boot 4, Maven, Java 25, base package `com.makemymarriage`), `frontend/` (React with Vite and TypeScript, Tailwind CSS; fonts and icons bundled, not loaded from Google), `design/stitch/` (the Stitch designs the pages are built from), `docs/`, a `docker-compose.yml` for local MongoDB, a `Dockerfile` at the root and a `README` with local setup.
 
 **Build.** A multi-stage `Dockerfile`:
 
@@ -191,4 +191,5 @@ Open items for Bhargab:
 - [ ] Photo limits confirmed on 7 December 2026 (15 MB per original, 25 per guest, photographer unlimited); PRD assumption A8 updated to match.
 - [ ] Pre-added guests confirmed on 8 December 2026: guests the admin added by email skip the pending screen.
 - [x] Decided on 10 December 2026: Java 25; TypeScript with plain CSS; base package `com.makemymarriage`; local MongoDB in Docker; pre-added guests are matched at every sign-in, not only through the invite link; calendar days stored as `YYYY-MM-DD` strings; demo photos are AI-generated.
+- [x] Decided on 11 December 2026: Tailwind CSS instead of plain CSS, so the Stitch markup can be reused; fonts and only the icons in use are bundled with the app; signed-out visitors see a landing page (PRD A1).
 - [ ] Accounts needed before the first deploy: Render, a Google Cloud OAuth client, Cloudflare R2.

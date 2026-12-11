@@ -28,7 +28,7 @@ Five kinds of people use the site. Everyone signs in with Google; the site match
 - **Bride and groom:** see everything, including expenses. Share the photo gallery with guests.
 - **Photographer:** uploads photos.
 - **Guest:** someone on the guest list, or someone the admin or bride and groom approved after they opened the invitation link (A13). Signs in with Google, RSVPs, uploads and views photos, writes in the guestbook.
-- **Visitor:** Anyone not signed in, or signed in but not yet approved as a guest. Visitors see only the sign-in page, plus the public live stream page.
+- **Visitor:** Anyone not signed in, or signed in but not yet approved as a guest. Visitors see only the landing page, the sign-in page and the public live stream page (A1).
 
 | Feature | Admin | Bride and groom | Photographer | Guest | Visitor |
 | --- | --- | --- | --- | --- | --- |
@@ -246,7 +246,7 @@ The feature list left a few details open. I filled them with the simplest choice
 
 | Code | Assumption |
 | --- | --- |
-| A1 | Decided: the whole site needs Google sign-in. Visitors who are not signed in see only the sign-in page, with no couple names or dates. The public stream page is the one exception. |
+| A1 | Decided: the whole site needs Google sign-in. Visitors who are not signed in see only a landing page that describes the product and offers the demo, and the sign-in page. Neither shows the real wedding's couple names, dates or any other detail; any example data is the made-up demo wedding. The public stream page is the one other exception. Updated 11 December 2026 to add the landing page. |
 | A2 | Only the bride and groom can share or unshare the gallery, not the admin. |
 | A3 | Decided: the live stream is public, on one page that needs no sign-in and shows only the video. |
 | A4 | The bride and groom can view the planning checklist but only the admin edits it. |

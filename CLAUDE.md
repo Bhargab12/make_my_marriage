@@ -62,7 +62,9 @@ Backend tests do not need MongoDB running. Open the app at http://localhost:5173
 
 ## Frontend
 
-React 19, TypeScript, Vite, plain CSS (no UI or CSS framework), React Router imported from `react-router`. Pages live in `src/pages/`, API calls go through `src/api/client.ts`. Every page must work on a 360 px wide screen.
+React 19, TypeScript, Vite, Tailwind CSS, React Router imported from `react-router`. Pages live in `src/pages/`, API calls go through `src/api/client.ts`. Every page must work on a 360 px wide screen.
+
+Pages are built from the Google Stitch designs saved in `design/stitch/<screen>/` (`screen.png` + `code.html`); the live Stitch project is "Make My Marriage Landing Page", reachable through the `stitch` MCP server. Reuse Stitch's Tailwind markup and its theme names (`bg-primary-container`, `font-headline-md`, ...), with three differences: Inter and Playfair Display come from npm packages, not Google Fonts; icons are bundled SVGs from the Material Symbols set, used as `<Icon name="..." />` instead of the Material Symbols font; and design copy that promises features outside the PRD (budgets, couple sign-up, dietary preferences and so on) is rewritten to match the PRD.
 
 ## Git and CI
 

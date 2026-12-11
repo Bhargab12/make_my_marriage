@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Make My Marriage — Private Wedding Management</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-bright": "#FAF9F6",
+            "on-tertiary-fixed": "#00210f",
+            "inverse-surface": "#2e3130",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-dim": "#d9dad8",
+            "tertiary-fixed": "#b2f1c5",
+            "secondary-container": "#fed894",
+            "outline-variant": "#dac0c2",
+            "tertiary-fixed-dim": "#97d4aa",
+            "primary-fixed": "#ffd9dd",
+            "on-tertiary-fixed-variant": "#145131",
+            "inverse-primary": "#ffb2bc",
+            "on-primary-container": "#ee8495",
+            "error": "#ba1a1a",
+            "inverse-on-surface": "#f0f1ef",
+            "on-primary-fixed": "#400013",
+            "surface-container": "#edeeec",
+            "primary-container": "#6b1d2f",
+            "on-error": "#ffffff",
+            "on-secondary-container": "#785c26",
+            "surface-container-low": "#f2f4f2",
+            "on-surface-variant": "#544244",
+            "error-container": "#ffdad6",
+            "on-primary": "#ffffff",
+            "secondary-fixed": "#ffdea6",
+            "on-tertiary-container": "#76b189",
+            "surface-tint": "#9a4152",
+            "on-background": "#191c1b",
+            "on-secondary-fixed-variant": "#5b430d",
+            "primary-fixed-dim": "#ffb2bc",
+            "background": "#FAF9F6",
+            "outline": "#877274",
+            "on-secondary-fixed": "#271900",
+            "surface-container-highest": "#e1e3e1",
+            "surface-variant": "#e1e3e1",
+            "secondary": "#755a23",
+            "tertiary": "#002c16",
+            "primary": "#4e051a",
+            "secondary-fixed-dim": "#e6c180",
+            "surface": "#FAF9F6",
+            "on-surface": "#191c1b",
+            "surface-container-high": "#e7e9e6",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "tertiary-container": "#004425",
+            "on-primary-fixed-variant": "#7c2a3b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "3rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Playfair Display"],
+            "headline-sm": ["Playfair Display"],
+            "display-lg": ["Playfair Display"],
+            "body-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "display-lg-mobile": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-md": ["Playfair Display"]
+          },
+          "fontSize": {
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }],
+            "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .ambient-shadow {
+      box-shadow: 0 12px 32px rgba(25, 28, 27, 0.06);
+    }
+    .ambient-shadow-sm {
+      box-shadow: 0 4px 16px rgba(25, 28, 27, 0.04);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- 1. Navigation -->
+<header class="sticky top-0 z-50 w-full bg-surface/90 backdrop-blur-md shadow-sm">
+<div class="w-full flex justify-between items-center px-6 md:px-12 max-w-[1200px] mx-auto py-4">
+<a class="font-headline-md text-headline-md font-semibold text-primary tracking-tight" href="#">
+        Make My Marriage
+      </a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-200" href="#features">Features</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-200" href="#how-it-works">How it works</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-200" href="#privacy">Privacy</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors duration-200" href="#demo">Demo</a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2.5 bg-primary-container text-on-primary font-label-lg text-label-lg px-5 py-2.5 rounded-lg hover:bg-primary transition-all duration-200 active:scale-[0.98] ambient-shadow-sm" type="button">
+<span class="w-4 h-4 rounded-full bg-on-primary text-primary flex items-center justify-center font-label-sm text-label-sm font-semibold">G</span>
+<span>Sign in with Google</span>
+</button>
+</div>
+</div>
+</header>
+<main>
+<!-- 2. Hero Section -->
+<section class="max-w-[1200px] mx-auto px-6 md:px-12 pt-16 pb-24">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Column -->
+<div class="lg:col-span-5 flex flex-col items-start">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-fixed/40 text-on-primary-fixed-variant font-label-sm text-label-sm mb-6">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>Private Wedding Workspace</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-6">
+            Every moment of your wedding, in one place.
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-md">
+            Plan your events, welcome your guests and share your memories, privately, together.
+          </p>
+<div class="flex flex-wrap items-center gap-4">
+<a class="inline-flex items-center justify-center bg-primary-container text-on-primary font-label-lg text-label-lg px-6 py-3.5 rounded-lg hover:bg-primary transition-all duration-200 active:scale-[0.98] ambient-shadow-sm" href="#demo">
+              Start your wedding
+            </a>
+<a class="inline-flex items-center justify-center bg-transparent border border-primary-container text-primary font-label-lg text-label-lg px-6 py-3.5 rounded-lg hover:bg-primary-fixed/20 transition-all duration-200 active:scale-[0.98]" href="#demo">
+              See a demo wedding
+            </a>
+</div>
+</div>
+<!-- Right Column: Realistic Product UI Mockup -->
+<div class="lg:col-span-7">
+<div class="bg-surface-container-lowest rounded-xl p-6 md:p-8 ambient-shadow border border-outline-variant/40">
+<!-- Mockup Top Bar -->
+<div class="flex items-center justify-between pb-5 mb-6 border-b border-secondary/20">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm">
+                  R&amp;A
+                </div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Rahul &amp; Anjali</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">November 14–16, 2025 · Udaipur</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full bg-primary-fixed/50 text-on-primary-fixed-variant font-label-sm text-label-sm">Private Space</span>
+</div>
+</div>
+<!-- Mockup Content Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Event Timeline -->
+<div class="md:col-span-7 bg-surface-container-low rounded-xl p-5">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-lg text-label-lg text-on-surface">Event Timeline</span>
+<span class="font-label-sm text-label-sm text-secondary">4 Events</span>
+</div>
+<div class="space-y-3">
+<div class="bg-surface-container-lowest rounded-lg p-3.5 flex items-center justify-between ambient-shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-xl">wb_sunny</span>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Haldi</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Fri, Nov 14 · 10:30 AM</div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-primary">142 going</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-3.5 flex items-center justify-between ambient-shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-xl">music_note</span>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Sangeet</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Fri, Nov 14 · 7:30 PM</div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-primary">198 going</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-3.5 flex items-center justify-between ambient-shadow-sm border-l-2 border-primary-container">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-xl">diversity_1</span>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Wedding</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Sat, Nov 15 · 4:00 PM</div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-primary">240 going</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-3.5 flex items-center justify-between ambient-shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-xl">celebration</span>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Reception</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Sun, Nov 16 · 8:00 PM</div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-primary">235 going</span>
+</div>
+</div>
+</div>
+<!-- Right Side: RSVP Summary & Private Gallery -->
+<div class="md:col-span-5 flex flex-col gap-6">
+<!-- RSVP Summary -->
+<div class="bg-surface-container-low rounded-xl p-5">
+<div class="font-label-lg text-label-lg text-on-surface mb-4">RSVP Summary</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container-lowest rounded-lg p-3 ambient-shadow-sm">
+<div class="font-headline-md text-headline-md text-primary">240</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Confirmed</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-3 ambient-shadow-sm">
+<div class="font-headline-md text-headline-md text-secondary">18</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Pending</div>
+</div>
+</div>
+</div>
+<!-- Private Gallery Preview -->
+<div class="bg-surface-container-low rounded-xl p-5 flex-1">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-lg text-label-lg text-on-surface">Private Gallery</span>
+<span class="material-symbols-outlined text-secondary text-lg">lock</span>
+</div>
+<div class="grid grid-cols-2 gap-2.5">
+<div class="aspect-square rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary/70">photo_camera</span>
+</div>
+<div class="aspect-square rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary/70">photo_library</span>
+</div>
+<div class="aspect-square rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary/70">favorite</span>
+</div>
+<div class="aspect-square rounded-lg bg-primary-fixed/40 flex items-center justify-center">
+<span class="font-label-sm text-label-sm text-primary font-semibold">+124</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. How it works -->
+<section class="max-w-[1200px] mx-auto px-6 md:px-12 py-20 border-t border-secondary/20" id="how-it-works">
+<div class="max-w-xl mb-14">
+<div class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-3">Simple by design</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">How it works</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-surface-container-lowest rounded-xl p-8 ambient-shadow">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary text-2xl">edit_calendar</span>
+</div>
+<div class="font-label-sm text-label-sm text-secondary mb-2">Step 01</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Create your wedding</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Set up your private space in minutes with your event schedule, venue details, and personal welcome note.
+          </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-8 ambient-shadow">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary text-2xl">link</span>
+</div>
+<div class="font-label-sm text-label-sm text-secondary mb-2">Step 02</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Share your invite link</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Send a single private link to family and friends. Approve guests as they sign in with Google.
+          </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-8 ambient-shadow">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary text-2xl">celebration</span>
+</div>
+<div class="font-label-sm text-label-sm text-secondary mb-2">Step 03</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Celebrate together</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Track RSVPs, stream ceremonies live, and collect every photo and guestbook note in one calm place.
+          </p>
+</div>
+</div>
+</section>
+<!-- 4. Features Grid (7 cards in balanced Bento layout) -->
+<section class="max-w-[1200px] mx-auto px-6 md:px-12 py-20 border-t border-secondary/20" id="features">
+<div class="max-w-2xl mb-14">
+<div class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-3">Everything you need</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Designed for calm, organized celebrations</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+          Seven focused tools that replace scattered spreadsheets, group chats, and shared drives.
+        </p>
+</div>
+<!-- Top Row: 3 cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+<div class="bg-surface-container-lowest rounded-xl p-7 ambient-shadow">
+<span class="material-symbols-outlined text-secondary text-2xl mb-5 block">event</span>
+<h3 class="font-title-md text-title-md text-on-surface mb-2">Events</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Organize multi-day ceremonies with clear timings, locations, and dress codes for every guest.
+          </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-7 ambient-shadow">
+<span class="material-symbols-outlined text-secondary text-2xl mb-5 block">how_to_reg</span>
+<h3 class="font-title-md text-title-md text-on-surface mb-2">RSVP and guest counts</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Real-time attendance tracking per event, dietary preferences, and instant headcounts for catering.
+          </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-7 ambient-shadow">
+<span class="material-symbols-outlined text-secondary text-2xl mb-5 block">photo_library</span>
+<h3 class="font-title-md text-title-md text-on-surface mb-2">Private photo gallery</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            High-resolution albums organized by event, accessible only to approved guests and family.
+          </p>
+</div>
+</div>
+<!-- Bottom Row: 4 cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest rounded-xl p-7 ambient-shadow">
+<span class="material-symbols-outlined text-secondary text-2xl mb-5 block">videocam</span>
+<h3 class="font-title-md text-title-md text-on-surface mb-2">Live stream</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Embed a private stream so loved ones who cannot travel can still be part of the moment.
+          </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-7 ambient-shadow">
+<span class="material-symbols-outlined text-secondary text-2xl mb-5 block">account_balance_wallet</span>
+<h3 class="font-title-md text-title-md text-on-surface mb-2">Expenses by event</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Keep budgets clear and structured across Haldi, Sangeet, Wedding, and Reception.
+          </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-7 ambient-shadow">
+<span class="material-symbols-outlined text-secondary text-2xl mb-5 block">checklist</span>
+<h3 class="font-title-md text-title-md text-on-surface mb-2">Planning checklist</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Shared tasks with clear ownership so nothing slips through the cracks before the big day.
+          </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-7 ambient-shadow">
+<span class="material-symbols-outlined text-secondary text-2xl mb-5 block">menu_book</span>
+<h3 class="font-title-md text-title-md text-on-surface mb-2">Guestbook</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            A quiet, lasting space for guests to leave wishes, blessings, and favorite memories.
+          </p>
+</div>
+</div>
+</section>
+<!-- 5. Built for everyone -->
+<section class="max-w-[1200px] mx-auto px-6 md:px-12 py-20 border-t border-secondary/20">
+<div class="max-w-xl mb-14">
+<div class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-3">Clear roles</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Built for everyone</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest rounded-xl p-7 ambient-shadow border border-outline-variant/30">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed/40 text-primary flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">The couple</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Stay in complete control of your schedule, guest list, and when photos are shared.
+          </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-7 ambient-shadow border border-outline-variant/30">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed/40 text-primary flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">The admin</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Help manage RSVPs, approve guests, and keep event logistics running smoothly.
+          </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-7 ambient-shadow border border-outline-variant/30">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed/40 text-primary flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-xl">photo_camera</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">The photographer</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Upload curated event galleries directly into the couple's private space.
+          </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-7 ambient-shadow border border-outline-variant/30">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed/40 text-primary flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-xl">group</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Your guests</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            RSVP in seconds, view event details, watch the live stream, and sign the guestbook.
+          </p>
+</div>
+</div>
+</section>
+<!-- 6. Privacy and trust -->
+<section class="max-w-[1200px] mx-auto px-6 md:px-12 py-12" id="privacy">
+<div class="bg-primary-container text-on-primary rounded-xl p-10 md:p-14 ambient-shadow">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<div class="lg:col-span-5">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-on-primary/10 text-on-primary-container font-label-sm text-label-sm mb-5">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+<span>Privacy First</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-primary mb-4">
+              Your wedding is not social media.
+            </h2>
+<p class="font-body-lg text-body-lg text-on-primary-container">
+              Built from the ground up to keep your celebration intimate, secure, and completely off the public web.
+            </p>
+</div>
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="bg-on-primary/5 border border-on-primary/15 rounded-xl p-6">
+<span class="material-symbols-outlined text-secondary-fixed text-2xl mb-3 block">passkey</span>
+<h3 class="font-title-md text-title-md text-on-primary mb-1">Google sign-in only</h3>
+<p class="font-body-sm text-body-sm text-on-primary-container">
+                No passwords to forget or share. Verified identity for every person who enters.
+              </p>
+</div>
+<div class="bg-on-primary/5 border border-on-primary/15 rounded-xl p-6">
+<span class="material-symbols-outlined text-secondary-fixed text-2xl mb-3 block">gpp_good</span>
+<h3 class="font-title-md text-title-md text-on-primary mb-1">Guests are approved before they get in</h3>
+<p class="font-body-sm text-body-sm text-on-primary-container">
+                Even with the invite link, guests wait for your quick approval before seeing anything.
+              </p>
+</div>
+<div class="bg-on-primary/5 border border-on-primary/15 rounded-xl p-6">
+<span class="material-symbols-outlined text-secondary-fixed text-2xl mb-3 block">visibility_off</span>
+<h3 class="font-title-md text-title-md text-on-primary mb-1">Photos are shared only when the couple chooses</h3>
+<p class="font-body-sm text-body-sm text-on-primary-container">
+                Review uploaded albums privately before publishing them to your guest list.
+              </p>
+</div>
+<div class="bg-on-primary/5 border border-on-primary/15 rounded-xl p-6">
+<span class="material-symbols-outlined text-secondary-fixed text-2xl mb-3 block">lock</span>
+<h3 class="font-title-md text-title-md text-on-primary mb-1">Nothing is public</h3>
+<p class="font-body-sm text-body-sm text-on-primary-container">
+                Zero search engine indexing, no public profiles, and no external ads.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. Demo call to action -->
+<section class="max-w-[1200px] mx-auto px-6 md:px-12 py-20" id="demo">
+<div class="bg-surface-container-lowest rounded-xl p-8 md:p-12 ambient-shadow border border-outline-variant/40 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<div class="lg:col-span-6">
+<div class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-3">Interactive Preview</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">
+            See Rahul &amp; Anjali's wedding
+          </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
+            Walk through a complete, realistic wedding space with events, RSVPs, and a curated photo gallery.
+          </p>
+<a class="inline-flex items-center gap-2 bg-primary-container text-on-primary font-label-lg text-label-lg px-6 py-3.5 rounded-lg hover:bg-primary transition-all duration-200 active:scale-[0.98] ambient-shadow-sm" href="#">
+<span>Explore the demo</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</a>
+</div>
+<!-- Small rounded UI preview -->
+<div class="lg:col-span-6">
+<div class="bg-surface-container-low rounded-xl p-5 border border-outline-variant/30">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="font-label-lg text-label-lg text-on-surface">Demo Dashboard</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">Read-only preview</span>
+</div>
+<div class="grid grid-cols-3 gap-3 mb-4">
+<div class="bg-surface-container-lowest rounded-lg p-3.5 ambient-shadow-sm">
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">Events</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">4</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-3.5 ambient-shadow-sm">
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">Guests</div>
+<div class="font-headline-sm text-headline-sm text-primary">240</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-3.5 ambient-shadow-sm">
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">Photos</div>
+<div class="font-headline-sm text-headline-sm text-secondary">128</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-4 flex items-center justify-between ambient-shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">auto_stories</span>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Sangeet Night Album</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Published to approved guests</div>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed/50 text-on-primary-fixed-variant font-label-sm text-label-sm">View</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. FAQ -->
+<section class="max-w-[1200px] mx-auto px-6 md:px-12 py-20 border-t border-secondary/20">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<div class="lg:col-span-4">
+<div class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mb-3">Questions</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Frequently asked</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Everything you need to know about setting up your private wedding space.
+          </p>
+</div>
+<div class="lg:col-span-8 space-y-4" id="faq-accordion">
+<!-- FAQ 1 -->
+<div class="bg-surface-container-lowest rounded-xl ambient-shadow-sm border border-outline-variant/30 overflow-hidden">
+<button aria-expanded="false" class="faq-trigger w-full flex items-center justify-between p-6 text-left hover:bg-surface-container-low/50 transition-colors" type="button">
+<span class="font-title-md text-title-md text-on-surface">Is it free?</span>
+<span class="material-symbols-outlined text-secondary faq-icon transition-transform duration-200">add</span>
+</button>
+<div class="faq-content hidden px-6 pb-6">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                You can create your wedding space, set up events, and explore all planning tools for free. Upgrade only when you are ready to invite your full guest list and unlock unlimited photo storage.
+              </p>
+</div>
+</div>
+<!-- FAQ 2 -->
+<div class="bg-surface-container-lowest rounded-xl ambient-shadow-sm border border-outline-variant/30 overflow-hidden">
+<button aria-expanded="false" class="faq-trigger w-full flex items-center justify-between p-6 text-left hover:bg-surface-container-low/50 transition-colors" type="button">
+<span class="font-title-md text-title-md text-on-surface">Who can see our photos?</span>
+<span class="material-symbols-outlined text-secondary faq-icon transition-transform duration-200">add</span>
+</button>
+<div class="faq-content hidden px-6 pb-6">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Only guests you have personally approved after they sign in with Google. Nothing is ever indexed by search engines or visible to the public.
+              </p>
+</div>
+</div>
+<!-- FAQ 3 -->
+<div class="bg-surface-container-lowest rounded-xl ambient-shadow-sm border border-outline-variant/30 overflow-hidden">
+<button aria-expanded="false" class="faq-trigger w-full flex items-center justify-between p-6 text-left hover:bg-surface-container-low/50 transition-colors" type="button">
+<span class="font-title-md text-title-md text-on-surface">How do guests join?</span>
+<span class="material-symbols-outlined text-secondary faq-icon transition-transform duration-200">add</span>
+</button>
+<div class="faq-content hidden px-6 pb-6">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Share your private wedding link via WhatsApp, email, or your invitation card. Guests tap the link, sign in with Google in one click, and appear in your approval queue.
+              </p>
+</div>
+</div>
+<!-- FAQ 4 -->
+<div class="bg-surface-container-lowest rounded-xl ambient-shadow-sm border border-outline-variant/30 overflow-hidden">
+<button aria-expanded="false" class="faq-trigger w-full flex items-center justify-between p-6 text-left hover:bg-surface-container-low/50 transition-colors" type="button">
+<span class="font-title-md text-title-md text-on-surface">Can we add a photographer?</span>
+<span class="material-symbols-outlined text-secondary faq-icon transition-transform duration-200">add</span>
+</button>
+<div class="faq-content hidden px-6 pb-6">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Yes. You can assign a dedicated Photographer role so they can upload high-resolution galleries directly to your events without seeing your private budget or guest notes.
+              </p>
+</div>
+</div>
+<!-- FAQ 5 -->
+<div class="bg-surface-container-lowest rounded-xl ambient-shadow-sm border border-outline-variant/30 overflow-hidden">
+<button aria-expanded="false" class="faq-trigger w-full flex items-center justify-between p-6 text-left hover:bg-surface-container-low/50 transition-colors" type="button">
+<span class="font-title-md text-title-md text-on-surface">Does it work on phones?</span>
+<span class="material-symbols-outlined text-secondary faq-icon transition-transform duration-200">add</span>
+</button>
+<div class="faq-content hidden px-6 pb-6">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Yes. Make My Marriage works smoothly on any mobile browser, tablet, or desktop—no app download required for you or your guests.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 9. Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant/30">
+<div class="w-full flex flex-col md:flex-row justify-between items-center px-6 md:px-12 max-w-[1200px] mx-auto py-10 gap-6">
+<div class="flex flex-col items-center md:items-start gap-1">
+<a class="font-headline-md text-headline-md font-semibold text-primary" href="#">
+          Make My Marriage
+        </a>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          The calm behind your celebration.
+        </p>
+</div>
+<nav class="flex flex-wrap items-center justify-center gap-8">
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary transition-colors duration-200" href="#features">Features</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary transition-colors duration-200" href="#how-it-works">How it works</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary transition-colors duration-200" href="#privacy">Privacy</a>
+<a class="text-on-surface-variant font-body-sm text-body-sm hover:text-primary transition-colors duration-200" href="#demo">Demo</a>
+</nav>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+        © 2025 Make My Marriage. All rights reserved.
+      </div>
+</div>
+</footer>
+<script>
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+        const content = trigger.nextElementSibling;
+        const icon = trigger.querySelector('.faq-icon');
+
+        trigger.setAttribute('aria-expanded', String(!isExpanded));
+        content.classList.toggle('hidden');
+        icon.textContent = isExpanded ? 'add' : 'remove';
+      });
+    });
+  </script>
+</body></html>

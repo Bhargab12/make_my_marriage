@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign in — Make My Marriage</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary": "#ffffff",
+            "primary": "#4e051a",
+            "secondary-fixed-dim": "#e6c180",
+            "on-error-container": "#93000a",
+            "error-container": "#ffdad6",
+            "surface-warm": "#F8F6F2",
+            "tertiary-fixed": "#b2f1c5",
+            "surface-tint": "#9a4152",
+            "on-primary-container": "#ee8495",
+            "on-primary": "#ffffff",
+            "outline": "#877274",
+            "on-tertiary": "#ffffff",
+            "inverse-surface": "#2e3130",
+            "surface-container-high": "#e7e9e6",
+            "on-background": "#191c1b",
+            "surface-variant": "#e1e3e1",
+            "surface-container": "#edeeec",
+            "on-primary-fixed-variant": "#7c2a3b",
+            "surface-container-low": "#f2f4f2",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#ffd9dd",
+            "background": "#f8faf8",
+            "secondary": "#755a23",
+            "on-error": "#ffffff",
+            "secondary-fixed": "#ffdea6",
+            "outline-variant": "#dac0c2",
+            "inverse-primary": "#ffb2bc",
+            "on-secondary-fixed": "#271900",
+            "on-surface-variant": "#544244",
+            "on-tertiary-fixed": "#00210f",
+            "on-secondary-fixed-variant": "#5b430d",
+            "surface-off-white": "#FAF9F6",
+            "primary-container": "#6b1d2f",
+            "on-secondary-container": "#785c26",
+            "surface-dim": "#d9dad8",
+            "surface": "#f8faf8",
+            "on-tertiary-fixed-variant": "#145131",
+            "error": "#ba1a1a",
+            "tertiary-fixed-dim": "#97d4aa",
+            "tertiary": "#002c16",
+            "on-primary-fixed": "#400013",
+            "on-tertiary-container": "#76b189",
+            "inverse-on-surface": "#f0f1ef",
+            "muted-gold": "#B8975A",
+            "on-surface": "#191c1b",
+            "surface-bright": "#f8faf8",
+            "surface-container-highest": "#e1e3e1",
+            "tertiary-container": "#004425",
+            "secondary-container": "#fed894",
+            "primary-fixed-dim": "#ffb2bc"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xl": "3rem",
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-sm": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Playfair Display"],
+            "headline-md": ["Playfair Display"],
+            "label-sm": ["Inter"],
+            "body-sm": ["Inter"],
+            "display-lg": ["Playfair Display"],
+            "display-lg-mobile": ["Playfair Display"],
+            "title-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    .geometric-gold-grid {
+      background-image: 
+        linear-gradient(to right, rgba(184, 151, 90, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(184, 151, 90, 0.12) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+  </style>
+</head>
+<body class="bg-surface-off-white text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<main class="min-h-screen w-full flex flex-col lg:flex-row">
+<!-- Left Column (~55% width): Rich Burgundy Brand & Product Preview -->
+<section class="relative w-full lg:w-[55%] bg-gradient-to-br from-primary-container via-primary-container to-primary text-on-primary flex flex-col justify-between p-8 md:p-12 lg:p-16 overflow-hidden">
+<!-- Subtle Gold Hairline Geometric Pattern -->
+<div class="absolute inset-0 geometric-gold-grid pointer-events-none"></div>
+<div class="absolute -top-32 -right-32 w-96 h-96 rounded-full border border-muted-gold/20 pointer-events-none"></div>
+<div class="absolute top-1/2 -left-24 w-72 h-72 rounded-full border border-muted-gold/15 pointer-events-none"></div>
+<!-- Top Logo -->
+<header class="relative z-10 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg border border-muted-gold/40 bg-primary/50 flex items-center justify-center">
+<span class="font-headline-sm text-headline-sm text-muted-gold">M</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-primary tracking-tight">Make My Marriage</span>
+</header>
+<!-- Main Value Proposition -->
+<div class="relative z-10 my-12 lg:my-auto max-w-xl">
+<h1 class="font-display-lg-mobile text-display-lg-mobile lg:font-display-lg lg:text-display-lg text-on-primary mb-8">
+          Welcome to your wedding, all in one place.
+        </h1>
+<ul class="space-y-4">
+<li class="flex items-start gap-3.5">
+<span class="material-symbols-outlined text-muted-gold text-[20px] mt-0.5 shrink-0" data-icon="lock">lock</span>
+<span class="font-body-md text-body-md text-on-primary/90">Private by design: only approved guests can get in</span>
+</li>
+<li class="flex items-start gap-3.5">
+<span class="material-symbols-outlined text-muted-gold text-[20px] mt-0.5 shrink-0" data-icon="photo_library">photo_library</span>
+<span class="font-body-md text-body-md text-on-primary/90">Photos are shared only when the couple chooses</span>
+</li>
+<li class="flex items-start gap-3.5">
+<span class="material-symbols-outlined text-muted-gold text-[20px] mt-0.5 shrink-0" data-icon="verified_user">verified_user</span>
+<span class="font-body-md text-body-md text-on-primary/90">One secure sign-in with your Google account</span>
+</li>
+</ul>
+</div>
+<!-- Bottom Floating Product Preview Card -->
+<div class="relative z-10 mt-8 lg:mt-10 max-w-lg">
+<div class="bg-surface-container-lowest text-on-surface rounded-xl p-5 shadow-2xl border border-muted-gold/25">
+<div class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-outline-variant/40">
+<div>
+<p class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Wedding Dashboard</p>
+<h2 class="font-headline-sm text-headline-sm text-primary-container">Rahul &amp; Anjali</h2>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed/40 text-primary-container font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+              Private Space
+            </span>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<div class="bg-surface-container-low rounded-lg p-3 border border-outline-variant/30">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Thu, 10 AM</span>
+<span class="material-symbols-outlined text-muted-gold text-[16px]" data-icon="wb_sunny">wb_sunny</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface">Haldi</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Courtyard Lawn</p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3 border border-outline-variant/30">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Fri, 7 PM</span>
+<span class="material-symbols-outlined text-muted-gold text-[16px]" data-icon="music_note">music_note</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface">Sangeet</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Grand Ballroom</p>
+</div>
+<div class="bg-primary-fixed/25 rounded-lg p-3 border border-primary-container/20">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm text-primary-container">Sat, 11 AM</span>
+<span class="material-symbols-outlined text-primary-container text-[16px]" data-icon="event">event</span>
+</div>
+<p class="font-title-md text-title-md text-primary-container">Wedding</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Main Mandap</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Column (~45% width): Off-White Sign-in Area -->
+<section class="w-full lg:w-[45%] bg-surface-off-white flex flex-col justify-between items-center p-6 md:p-12 min-h-[600px] lg:min-h-screen">
+<!-- Top Spacer for vertical centering -->
+<div class="hidden lg:block h-6"></div>
+<!-- Centered Sign-in Card (~420px wide) -->
+<div class="w-full max-w-[420px] bg-surface-container-lowest rounded-xl p-8 md:p-10 shadow-sm border border-outline-variant/40 my-auto">
+<!-- Small Logo Mark -->
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center mb-6">
+<span class="font-headline-sm text-headline-sm text-muted-gold">M</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Sign in</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+          Use your Google account to continue to your wedding.
+        </p>
+<!-- Full-width Continue with Google Button -->
+<button class="w-full h-12 rounded-xl bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-3 px-4 shadow-sm" type="button">
+<svg aria-hidden="true" class="w-5 h-5" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+<span class="font-label-lg text-label-lg text-on-surface">Continue with Google</span>
+</button>
+<!-- Thin Gold Divider -->
+<div class="relative flex py-6 items-center">
+<div class="flex-grow border-t border-muted-gold/50"></div>
+<span class="flex-shrink mx-4 font-label-sm text-label-sm text-on-surface-variant">or</span>
+<div class="flex-grow border-t border-muted-gold/50"></div>
+</div>
+<!-- Secondary Demo Link -->
+<div class="text-center mb-6">
+<a class="inline-flex items-center gap-1 font-label-lg text-label-lg text-primary-container hover:text-primary hover:underline transition-colors" href="#">
+            Explore Rahul &amp; Anjali's demo wedding →
+          </a>
+</div>
+<!-- Muted Helper Note -->
+<div class="bg-surface-container-low rounded-lg p-4 border border-outline-variant/30">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Invited as a guest? Open the link from your invitation card and sign in. The couple will approve your access.
+          </p>
+</div>
+</div>
+<!-- Bottom Muted Links -->
+<footer class="w-full max-w-[420px] pt-8 text-center">
+<nav aria-label="Footer links" class="flex items-center justify-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<a class="hover:text-primary-container transition-colors" href="#">Privacy</a>
+<span aria-hidden="true">·</span>
+<a class="hover:text-primary-container transition-colors" href="#">Terms</a>
+<span aria-hidden="true">·</span>
+<a class="hover:text-primary-container transition-colors" href="#">Back to home</a>
+</nav>
+</footer>
+</section>
+</main>
+</body></html>
