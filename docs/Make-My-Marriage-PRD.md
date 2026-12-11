@@ -225,13 +225,13 @@ These are not part of this version. They may come later but are not designed for
 - Sending invitations by email, SMS or WhatsApp from the site.
 - Hosting or recording video; the live stream is a YouTube embed only.
 - Online payments, gifts or registries.
-- A mobile app; the website works on phones instead.
+- A mobile app.
 
 ## Non-functional requirements
 
 These are kept light to match a simple product.
 
-- **Works on phones:** every page is usable on a 360 px wide screen, since most guests will open it on a phone.
+- **Desktop first:** pages are built for desktop browsers, 1280 px wide and up. Phone layouts are deferred (decided 11 December 2026); the phone designs are kept in `design/stitch/` for when they are picked up.
 - **Sign-in:** Google sign-in only (OAuth 2.0). The site stores the guest's name and email, nothing more from Google.
 - **Access control:** every page and API checks the user's role on the server, not only in the browser.
 - **Photo privacy:** photo files are served only to signed-in users allowed to see them; direct file links do not work for others.

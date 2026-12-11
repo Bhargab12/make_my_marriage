@@ -1,16 +1,16 @@
-// Takes full-page screenshots of a page at phone and desktop widths, for
+// Takes full-page screenshots of a page at one or more widths (default 1440), for
 // comparing what we build with the Stitch designs in design/stitch/.
 //
 //   npm run screenshot -- <url> <output-prefix> [width,width,...]
-//   npm run screenshot -- http://localhost:5173/ /tmp/home 360,1440
+//   npm run screenshot -- http://localhost:5173/ /tmp/home 1280,1440
 //
-// writes /tmp/home-360.png and /tmp/home-1440.png, and prints any browser
+// writes /tmp/home-1280.png and /tmp/home-1440.png, and prints any browser
 // console errors. Uses the installed Google Chrome (Playwright's own Chromium
 // build does not support macOS 13), headless with a throwaway profile.
 
 import { chromium } from 'playwright'
 
-const [url, prefix, widthList = '360,1440'] = process.argv.slice(2)
+const [url, prefix, widthList = '1440'] = process.argv.slice(2)
 if (!url || !prefix) {
   console.error('Usage: npm run screenshot -- <url> <output-prefix> [widths]')
   process.exit(1)

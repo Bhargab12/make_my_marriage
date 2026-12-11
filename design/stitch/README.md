@@ -19,6 +19,8 @@ Exported on 11 December 2026 from the Google Stitch project "Make My Marriage La
 
 The screens from `couple-dashboard-mobile/` down were generated on 11 December 2026 with the project's burgundy design system, with wording written to match the PRD; their sample data (names, venues, counts, family notes) is illustrative only.
 
+The `*-mobile` folders are kept for later: the site is desktop only for now (PRD, Desktop first).
+
 These are a reference, not the spec. Where a design shows something the PRD rules out, the PRD wins. Known differences:
 
 - **Landing:** "Start your wedding" becomes "Sign in" (no couple sign-up); feature copy promising budgets, dietary preferences, dress codes, task owners, high-resolution albums or a private stream is rewritten; the footer year is the current year.

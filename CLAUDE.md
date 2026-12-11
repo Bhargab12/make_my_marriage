@@ -35,7 +35,7 @@ cd frontend
 npm run dev                          # :5173, proxies to :8080
 npm run lint                         # oxlint
 npm run build                        # tsc -b && vite build
-npm run screenshot -- <url> <out-prefix> [360,1440]   # full-page PNGs per width via installed Chrome; exit 2 on console errors
+npm run screenshot -- <url> <out-prefix> [1440]       # full-page PNGs per width via installed Chrome; exit 2 on console errors
 npm run icons                        # regenerate src/components/icon-paths.ts after adding a name to scripts/build-icons.mjs
 
 docker build -t make-my-marriage .   # production image (React built into the jar)
@@ -64,9 +64,9 @@ Backend tests do not need MongoDB running. Open the app at http://localhost:5173
 
 ## Frontend
 
-React 19, TypeScript, Vite, Tailwind CSS, React Router imported from `react-router`. Pages live in `src/pages/`, API calls go through `src/api/client.ts`. Every page must work on a 360 px wide screen. The Stitch theme (colours, type scale, spacing) is in `src/styles/theme.css`; shared pieces (`Button`, `Card`, `Badge`, `Icon`, `Logo`, ...) are in `src/components/`, and `/dev/ui` (dev server only) shows them all.
+React 19, TypeScript, Vite, Tailwind CSS, React Router imported from `react-router`. Pages live in `src/pages/`, API calls go through `src/api/client.ts`. Pages are built for desktop only for now (1280 px and up); phone layouts are deferred, so don't spend effort on them. The Stitch theme (colours, type scale, spacing) is in `src/styles/theme.css`; shared pieces (`Button`, `Card`, `Badge`, `Icon`, `Logo`, ...) are in `src/components/`, and `/dev/ui` (dev server only) shows them all.
 
-Pages are built from the Google Stitch designs saved in `design/stitch/<screen>/` (`screen.png` + `code.html`); the live Stitch project is "Make My Marriage Landing Page", reachable through the `stitch` MCP server. Reuse Stitch's Tailwind markup and its theme names (`bg-primary-container`, `font-headline-md`, ...), with three differences: Inter and Playfair Display come from npm packages, not Google Fonts; icons are bundled SVGs from the Material Symbols set, used as `<Icon name="..." />` instead of the Material Symbols font; and design copy that promises features outside the PRD (budgets, couple sign-up, dietary preferences and so on) is rewritten to match the PRD.
+Pages are built from the Google Stitch designs saved in `design/stitch/<screen>/` (`screen.png` + `code.html`); the live Stitch project is "Make My Marriage Landing Page", reachable through the `stitch` MCP server. Ignore the `*-mobile` folders until phone layouts are picked up. Reuse Stitch's Tailwind markup and its theme names (`bg-primary-container`, `font-headline-md`, ...), with three differences: Inter and Playfair Display come from npm packages, not Google Fonts; icons are bundled SVGs from the Material Symbols set, used as `<Icon name="..." />` instead of the Material Symbols font; and design copy that promises features outside the PRD (budgets, couple sign-up, dietary preferences and so on) is rewritten to match the PRD.
 
 ## Git and CI
 
