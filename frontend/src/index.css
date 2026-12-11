@@ -7,6 +7,9 @@
 @import '@fontsource-variable/playfair-display';
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     @apply bg-surface-off-white font-sans text-on-surface antialiased;
     min-width: 320px;
@@ -23,4 +26,12 @@
     linear-gradient(to right, rgb(184 151 90 / 0.12) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(184 151 90 / 0.12) 1px, transparent 1px);
   background-size: 64px 64px;
+}
+
+/* Soft shadows from the Stitch designs. */
+@utility ambient-shadow {
+  box-shadow: 0 12px 32px rgb(25 28 27 / 0.06);
+}
+@utility ambient-shadow-sm {
+  box-shadow: 0 4px 16px rgb(25 28 27 / 0.04);
 }

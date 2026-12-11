@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router'
-import HomePage from './pages/HomePage.tsx'
+import LandingPage from './pages/LandingPage.tsx'
 import NotFoundPage from './pages/NotFoundPage.tsx'
 
 // Development-only page; import.meta.env.DEV is false in production builds,
@@ -10,7 +10,7 @@ const UiPreviewPage = import.meta.env.DEV ? lazy(() => import('./pages/dev/UiPre
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<HomePage />} />
+      <Route path="/" element={<LandingPage />} />
       {UiPreviewPage && (
         <Route
           path="/dev/ui"

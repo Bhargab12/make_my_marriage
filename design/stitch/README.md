@@ -23,7 +23,7 @@ The `*-mobile` folders are kept for later: the site is desktop only for now (PRD
 
 These are a reference, not the spec. Where a design shows something the PRD rules out, the PRD wins. Known differences:
 
-- **Landing:** "Start your wedding" becomes "Sign in" (no couple sign-up); feature copy promising budgets, dietary preferences, dress codes, task owners, high-resolution albums or a private stream is rewritten; the footer year is the current year.
+- **Landing:** "Start your wedding" becomes "Sign in" (no couple sign-up); feature copy promising budgets, dietary preferences, dress codes, task owners, high-resolution albums or a private stream is rewritten; the footer year is the current year. The sample couple is Rahul & Ananya (the demo wedding's names), with dates in February 2027 and counts that fit a 40-guest demo; the "Is it free?" and "Does it work on phones?" FAQs are replaced with questions the PRD can answer.
 - **Sign in:** no Terms link (there is no terms page).
 - **Waiting for approval:** heading reads "Waiting for approval", and the text says "the couple" instead of their names: people who are not approved yet must not see the couple's names (PRD A1). The left panel's dashboard preview uses only made-up demo data.
 - **Approve dialog:** the dashboard behind it is the old desktop version; only the dialog itself is the reference.
