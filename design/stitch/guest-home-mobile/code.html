@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Make My Marriage — Guest Home</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface-variant": "#544244",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#2e3130",
+            "on-secondary-fixed": "#271900",
+            "on-tertiary-container": "#76b189",
+            "tertiary-container": "#004425",
+            "tertiary-fixed": "#b2f1c5",
+            "surface-tint": "#9a4152",
+            "secondary-container": "#fed894",
+            "secondary-fixed": "#ffdea6",
+            "surface-warm": "#F8F6F2",
+            "surface-container-high": "#e7e9e6",
+            "on-primary": "#ffffff",
+            "on-secondary-container": "#785c26",
+            "secondary": "#755a23",
+            "on-secondary-fixed-variant": "#5b430d",
+            "on-tertiary": "#ffffff",
+            "on-background": "#191c1b",
+            "surface-container": "#edeeec",
+            "surface-off-white": "#FAF9F6",
+            "primary-fixed-dim": "#ffb2bc",
+            "on-tertiary-fixed": "#00210f",
+            "on-surface": "#191c1b",
+            "surface-bright": "#f8faf8",
+            "muted-gold": "#B8975A",
+            "background": "#f8faf8",
+            "primary": "#4e051a",
+            "primary-fixed": "#ffd9dd",
+            "surface-container-highest": "#e1e3e1",
+            "on-primary-fixed-variant": "#7c2a3b",
+            "error-container": "#ffdad6",
+            "on-primary-fixed": "#400013",
+            "tertiary-fixed-dim": "#97d4aa",
+            "surface-dim": "#d9dad8",
+            "surface-variant": "#e1e3e1",
+            "outline": "#877274",
+            "secondary-fixed-dim": "#e6c180",
+            "outline-variant": "#dac0c2",
+            "tertiary": "#002c16",
+            "on-tertiary-fixed-variant": "#145131",
+            "surface-container-low": "#f2f4f2",
+            "on-error": "#ffffff",
+            "on-error-container": "#93000a",
+            "primary-container": "#6b1d2f",
+            "inverse-on-surface": "#f0f1ef",
+            "on-primary-container": "#ee8495",
+            "error": "#ba1a1a",
+            "inverse-primary": "#ffb2bc",
+            "surface": "#f8faf8",
+            "on-secondary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "3rem",
+            "gutter": "1.5rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "display-lg-mobile": ["Playfair Display"],
+            "headline-lg": ["Playfair Display"],
+            "display-lg": ["Playfair Display"],
+            "headline-sm": ["Playfair Display"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "headline-md": ["Playfair Display"],
+            "label-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .hero-gold-grid {
+      background-image:
+        linear-gradient(to right, rgba(184, 151, 90, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(184, 151, 90, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .ambient-card-shadow {
+      box-shadow: 0 8px 24px rgba(28, 31, 30, 0.05);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-off-white text-on-surface font-body-md text-body-md antialiased min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-space-md h-14 bg-surface-off-white/90 backdrop-blur-md shadow-sm">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-primary-container">Make My Marriage</span>
+</div>
+<button aria-label="Guest profile" class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-lg text-label-lg active:scale-95 transition-all duration-200" type="button">
+      P
+    </button>
+</header>
+<!-- Main Content -->
+<main class="max-w-[390px] mx-auto px-space-md pt-space-md space-y-space-lg">
+<!-- 1. Burgundy Hero Card -->
+<section class="relative overflow-hidden rounded-xl bg-primary-container text-on-primary p-space-lg hero-gold-grid ambient-card-shadow">
+<div class="relative z-10 space-y-3">
+<p class="font-label-sm text-label-sm text-muted-gold tracking-widest">YOU'RE INVITED</p>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-on-primary">Rahul &amp; Anjali</h1>
+<p class="font-body-md text-body-md text-on-primary/90">13–15 February 2027 · Jaipur</p>
+<div class="pt-2">
+<span class="inline-flex items-center gap-1.5 rounded-full bg-on-primary/10 px-3 py-1.5 font-label-sm text-label-sm text-secondary-fixed border border-muted-gold/30">
+<span class="material-symbols-outlined text-[16px]" data-icon="schedule">schedule</span>
+            64 days to go
+          </span>
+</div>
+</div>
+</section>
+<!-- 2. RSVP Section -->
+<section class="space-y-space-md">
+<div class="space-y-1">
+<p class="font-label-sm text-label-sm text-muted-gold tracking-widest">RSVP</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Your events</h2>
+</div>
+<!-- Card 1: Sangeet -->
+<article class="bg-surface-container-lowest rounded-xl p-space-lg border border-muted-gold/25 ambient-card-shadow space-y-4">
+<div class="flex items-start justify-between gap-3">
+<div class="space-y-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Sangeet</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sat 13 Feb · 7:00 PM</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Jai Mahal Lawns</p>
+</div>
+<a class="inline-flex items-center gap-1 min-h-[44px] px-2 font-label-lg text-label-lg text-primary-container hover:underline" href="#map-sangeet">
+<span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span>
+            Open map
+          </a>
+</div>
+<!-- Segmented Toggle -->
+<div aria-label="Sangeet RSVP" class="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-surface-container-low border border-outline-variant/40" role="group">
+<button class="min-h-[44px] rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg transition-all duration-200 active:scale-[0.98]" data-rsvp-btn="sangeet-attending" type="button">
+            Attending
+          </button>
+<button class="min-h-[44px] rounded-lg text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container transition-all duration-200 active:scale-[0.98]" data-rsvp-btn="sangeet-declined" type="button">
+            Not attending
+          </button>
+</div>
+<!-- People Coming Stepper -->
+<div class="flex items-center justify-between pt-2 border-t border-muted-gold/20">
+<span class="font-body-sm text-body-sm text-on-surface">People coming</span>
+<div class="flex items-center gap-2">
+<button aria-label="Decrease guests" class="w-11 h-11 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface flex items-center justify-center hover:bg-surface-container-low active:scale-95 transition-all" id="stepper-minus" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="remove">remove</span>
+</button>
+<span class="min-w-[64px] text-center font-label-lg text-label-lg text-on-surface" id="stepper-value">3 of 4</span>
+<button aria-label="Increase guests" class="w-11 h-11 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface flex items-center justify-center hover:bg-surface-container-low active:scale-95 transition-all" id="stepper-plus" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2: Wedding -->
+<article class="bg-surface-container-lowest rounded-xl p-space-lg border border-muted-gold/25 ambient-card-shadow space-y-4">
+<div class="flex items-start justify-between gap-3">
+<div class="space-y-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Wedding</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sun 14 Feb · 5:30 PM</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">City Palace Pavilion</p>
+</div>
+<a class="inline-flex items-center gap-1 min-h-[44px] px-2 font-label-lg text-label-lg text-primary-container hover:underline" href="#map-wedding">
+<span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span>
+            Open map
+          </a>
+</div>
+<!-- Segmented Toggle -->
+<div aria-label="Wedding RSVP" class="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-surface-container-low border border-outline-variant/40" role="group">
+<button class="min-h-[44px] rounded-lg text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container transition-all duration-200 active:scale-[0.98]" data-rsvp-btn="wedding-attending" type="button">
+            Attending
+          </button>
+<button class="min-h-[44px] rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg transition-all duration-200 active:scale-[0.98]" data-rsvp-btn="wedding-declined" type="button">
+            Not attending
+          </button>
+</div>
+</article>
+<!-- Card 3: Reception -->
+<article class="bg-surface-container-lowest rounded-xl p-space-lg border border-muted-gold/35 ambient-card-shadow space-y-4">
+<div class="flex items-start justify-between gap-3">
+<div class="space-y-1.5">
+<span class="inline-flex items-center rounded-full bg-secondary-fixed/60 px-2.5 py-0.5 font-label-sm text-label-sm text-on-secondary-fixed-variant border border-muted-gold/30">
+              Reply needed
+            </span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Reception</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Mon 15 Feb · 8:00 PM</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Samode Haveli</p>
+</div>
+<a class="inline-flex items-center gap-1 min-h-[44px] px-2 font-label-lg text-label-lg text-primary-container hover:underline" href="#map-reception">
+<span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span>
+            Open map
+          </a>
+</div>
+<div class="grid grid-cols-2 gap-3 pt-1">
+<button class="min-h-[44px] w-full rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-all duration-200 active:scale-[0.98]" type="button">
+            Attending
+          </button>
+<button class="min-h-[44px] w-full rounded-lg border border-primary-container text-primary-container font-label-lg text-label-lg hover:bg-primary-fixed/30 transition-all duration-200 active:scale-[0.98]" type="button">
+            Not attending
+          </button>
+</div>
+</article>
+<p class="font-body-sm text-body-sm text-on-surface-variant px-1">
+        You can change your replies until 20 January 2027.
+      </p>
+</section>
+<!-- 3. Live Stream Card -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg border border-muted-gold/25 ambient-card-shadow space-y-2">
+<p class="font-label-sm text-label-sm text-muted-gold tracking-widest">WATCH ONLINE</p>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Live stream</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        No live stream right now — the couple will add the link on the day.
+      </p>
+</section>
+<!-- 4. Photos Card -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg border border-muted-gold/25 ambient-card-shadow space-y-3">
+<p class="font-label-sm text-label-sm text-muted-gold tracking-widest">MEMORIES</p>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Photos</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Photos coming soon</p>
+<button class="w-full min-h-[44px] rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-primary transition-all duration-200 active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="add_photo_alternate">add_photo_alternate</span>
+        Upload your photos
+      </button>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-center">25 of 25 uploads left</p>
+</section>
+<!-- 5. Guestbook Section -->
+<section class="space-y-space-md pb-4">
+<div class="space-y-1">
+<p class="font-label-sm text-label-sm text-muted-gold tracking-widest">BLESSINGS &amp; NOTES</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Guestbook</h2>
+</div>
+<!-- Write a Wish Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg border border-muted-gold/25 ambient-card-shadow space-y-3">
+<textarea class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest p-3 font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary-container focus:ring-2 focus:ring-primary-container/15 focus:outline-none resize-none" id="wish-input" maxlength="500" placeholder="Write a wish for Rahul &amp; Anjali" rows="3"></textarea>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="wish-count">0 / 500</span>
+<button class="min-h-[44px] px-space-lg rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary transition-all duration-200 active:scale-[0.98]" id="post-wish-btn" type="button">
+            Post wish
+          </button>
+</div>
+</div>
+<!-- Recent Wish Cards -->
+<div class="space-y-3" id="wishes-list">
+<article class="bg-surface-container-lowest rounded-xl p-space-md border border-muted-gold/25 ambient-card-shadow space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Meera &amp; Vikram</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 days ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Wishing you both a lifetime of laughter, warmth, and unforgettable adventures together in Jaipur and beyond.
+          </p>
+</article>
+<article class="bg-surface-container-lowest rounded-xl p-space-md border border-muted-gold/25 ambient-card-shadow space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Aarav Sharma</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">5 days ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Cannot wait to celebrate with the whole family! Counting down the days to the Sangeet.
+          </p>
+</article>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav aria-label="Primary navigation" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container-lowest/95 backdrop-blur-md shadow-sm">
+<a class="flex flex-col items-center justify-center bg-primary-fixed/40 text-primary-container rounded-xl px-3 py-1.5 transition-all duration-200 active:scale-[0.98]" href="#home">
+<span class="material-symbols-outlined text-[22px]" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-low hover:text-on-surface rounded-xl transition-all duration-200 active:scale-[0.98]" href="#events">
+<span class="material-symbols-outlined text-[22px]" data-icon="event">event</span>
+<span class="font-label-sm text-label-sm">Events</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-low hover:text-on-surface rounded-xl transition-all duration-200 active:scale-[0.98]" href="#photos">
+<span class="material-symbols-outlined text-[22px]" data-icon="photo_library">photo_library</span>
+<span class="font-label-sm text-label-sm">Photos</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-low hover:text-on-surface rounded-xl transition-all duration-200 active:scale-[0.98]" href="#stream">
+<span class="material-symbols-outlined text-[22px]" data-icon="live_tv">live_tv</span>
+<span class="font-label-sm text-label-sm">Stream</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1.5 hover:bg-surface-container-low hover:text-on-surface rounded-xl transition-all duration-200 active:scale-[0.98]" href="#wishes">
+<span class="material-symbols-outlined text-[22px]" data-icon="volunteer_activism">volunteer_activism</span>
+<span class="font-label-sm text-label-sm">Wishes</span>
+</a>
+</nav>
+<script>
+    // Guest count stepper for Sangeet
+    let guestCount = 3;
+    const maxGuests = 4;
+    const stepperValue = document.getElementById('stepper-value');
+    document.getElementById('stepper-minus').addEventListener('click', () => {
+      if (guestCount > 1) {
+        guestCount--;
+        stepperValue.textContent = `${guestCount} of ${maxGuests}`;
+      }
+    });
+    document.getElementById('stepper-plus').addEventListener('click', () => {
+      if (guestCount < maxGuests) {
+        guestCount++;
+        stepperValue.textContent = `${guestCount} of ${maxGuests}`;
+      }
+    });
+
+    // Guestbook character counter
+    const wishInput = document.getElementById('wish-input');
+    const wishCount = document.getElementById('wish-count');
+    wishInput.addEventListener('input', () => {
+      wishCount.textContent = `${wishInput.value.length} / 500`;
+    });
+
+    // Post wish interaction
+    document.getElementById('post-wish-btn').addEventListener('click', () => {
+      const text = wishInput.value.trim();
+      if (!text) return;
+      const list = document.getElementById('wishes-list');
+      const card = document.createElement('article');
+      card.className = 'bg-surface-container-lowest rounded-xl p-space-md border border-muted-gold/25 ambient-card-shadow space-y-1.5';
+      card.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="font-title-md text-title-md text-on-surface">Priya</span>
+          <span class="font-label-sm text-label-sm text-on-surface-variant">Just now</span>
+        </div>
+        <p class="font-body-sm text-body-sm text-on-surface-variant"></p>
+      `;
+      card.querySelector('p').textContent = text;
+      list.prepend(card);
+      wishInput.value = '';
+      wishCount.textContent = '0 / 500';
+    });
+  </script>
+</body></html>

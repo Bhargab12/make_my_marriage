@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign in — Make My Marriage</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed-variant": "#7c2a3b",
+            "on-secondary-fixed-variant": "#5b430d",
+            "inverse-surface": "#2e3130",
+            "surface-container-low": "#f2f4f2",
+            "primary-fixed-dim": "#ffb2bc",
+            "on-tertiary-container": "#76b189",
+            "surface-container": "#edeeec",
+            "on-background": "#191c1b",
+            "primary-container": "#6b1d2f",
+            "surface-dim": "#d9dad8",
+            "surface": "#f8faf8",
+            "on-tertiary-fixed": "#00210f",
+            "on-secondary-container": "#785c26",
+            "outline": "#877274",
+            "on-surface": "#191c1b",
+            "inverse-primary": "#ffb2bc",
+            "on-primary-fixed": "#400013",
+            "outline-variant": "#dac0c2",
+            "secondary-fixed-dim": "#e6c180",
+            "on-primary": "#ffffff",
+            "surface-container-high": "#e7e9e6",
+            "primary-fixed": "#ffd9dd",
+            "surface-off-white": "#FAF9F6",
+            "tertiary-fixed-dim": "#97d4aa",
+            "inverse-on-surface": "#f0f1ef",
+            "surface-warm": "#F8F6F2",
+            "background": "#f8faf8",
+            "on-tertiary-fixed-variant": "#145131",
+            "muted-gold": "#B8975A",
+            "surface-tint": "#9a4152",
+            "tertiary-container": "#004425",
+            "on-secondary-fixed": "#271900",
+            "tertiary": "#002c16",
+            "on-error-container": "#93000a",
+            "secondary-container": "#fed894",
+            "on-primary-container": "#ee8495",
+            "surface-bright": "#f8faf8",
+            "secondary": "#755a23",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "tertiary-fixed": "#b2f1c5",
+            "on-tertiary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "primary": "#4e051a",
+            "secondary-fixed": "#ffdea6",
+            "surface-container-highest": "#e1e3e1",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "on-surface-variant": "#544244",
+            "surface-variant": "#e1e3e1"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "3rem"
+          },
+          "fontFamily": {
+            "display-lg": [
+              "Playfair Display"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "title-md": [
+              "Inter"
+            ],
+            "headline-md": [
+              "Playfair Display"
+            ],
+            "headline-sm": [
+              "Playfair Display"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "headline-lg-mobile": [
+              "Playfair Display"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "Playfair Display"
+            ],
+            "display-lg-mobile": [
+              "Playfair Display"
+            ]
+          },
+          "fontSize": {
+            "display-lg": [
+              "56px",
+              {
+                "lineHeight": "64px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "title-md": [
+              "18px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-sm": [
+              "22px",
+              {
+                "lineHeight": "30px",
+                "fontWeight": "500"
+              }
+            ],
+            "body-lg": [
+              "18px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "label-sm": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-lg": [
+              "40px",
+              {
+                "lineHeight": "48px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg-mobile": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .gold-hairline-grid {
+      background-image:
+        linear-gradient(to right, rgba(184, 151, 90, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(184, 151, 90, 0.14) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .ambient-card-shadow {
+      box-shadow: 0 8px 28px rgba(28, 31, 30, 0.06);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-off-white text-on-surface font-body-md text-body-md min-h-screen flex flex-col justify-between antialiased">
+<div class="w-full max-w-[390px] mx-auto flex-1 flex flex-col">
+<!-- Top Burgundy Band -->
+<header class="bg-primary-container gold-hairline-grid px-space-lg pt-space-xl pb-12 text-on-primary">
+<div class="flex items-center gap-3 mb-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest/10 border border-muted-gold/40 flex items-center justify-center shrink-0">
+<span class="font-headline-sm text-headline-sm text-on-primary font-semibold leading-none">M</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-primary tracking-tight">Make My Marriage</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-primary/85">
+        Welcome to your wedding, all in one place.
+      </p>
+</header>
+<!-- Overlapping Sign-in Card -->
+<main class="px-space-md -mt-6 flex-1">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg ambient-card-shadow border border-muted-gold/20">
+<!-- Small Burgundy M Tile -->
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center mb-space-md">
+<span class="font-headline-sm text-headline-sm text-on-primary font-semibold leading-none">M</span>
+</div>
+<!-- Heading & Subtext -->
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-space-xs">
+          Sign in
+        </h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-lg">
+          Use your Google account to continue to your wedding.
+        </p>
+<!-- Continue with Google Button (min-h 48px) -->
+<button class="w-full min-h-[48px] px-space-md py-3 rounded-lg bg-surface-container-lowest border border-outline-variant hover:bg-surface-warm active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-3 font-label-lg text-label-lg text-on-surface" type="button">
+<svg aria-hidden="true" class="w-5 h-5 shrink-0" viewbox="0 0 24 24">
+<path d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" fill="#4285F4"></path>
+<path d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" fill="#34A853"></path>
+<path d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" fill="#FBBC05"></path>
+<path d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" fill="#EA4335"></path>
+</svg>
+<span>Continue with Google</span>
+</button>
+<!-- Thin Gold Divider with "or" -->
+<div class="relative flex items-center my-space-md">
+<div class="flex-grow border-t border-muted-gold/25"></div>
+<span class="px-3 font-label-sm text-label-sm text-on-surface-variant">or</span>
+<div class="flex-grow border-t border-muted-gold/25"></div>
+</div>
+<!-- Demo Wedding Link (Large Touch Target) -->
+<a class="w-full min-h-[48px] px-space-sm py-2 rounded-lg flex items-center justify-center text-center font-label-lg text-label-lg text-primary-container hover:bg-primary-fixed/30 active:scale-[0.98] transition-all duration-200" href="#demo">
+          Explore Rahul &amp; Anjali's demo wedding →
+        </a>
+<!-- Muted Note Box -->
+<div class="mt-space-md p-space-md rounded-lg bg-surface-warm border border-muted-gold/25">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Invited as a guest? Open the link from your invitation card and sign in. The couple will approve your access.
+          </p>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="px-space-md py-space-lg flex items-center justify-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<a class="min-h-[44px] px-3 flex items-center justify-center rounded-lg hover:text-primary-container hover:bg-surface-container-low transition-colors" href="#privacy">
+        Privacy
+      </a>
+<span aria-hidden="true" class="text-muted-gold">·</span>
+<a class="min-h-[44px] px-3 flex items-center justify-center rounded-lg hover:text-primary-container hover:bg-surface-container-low transition-colors" href="#home">
+        Back to home
+      </a>
+</footer>
+</div>
+</body></html>

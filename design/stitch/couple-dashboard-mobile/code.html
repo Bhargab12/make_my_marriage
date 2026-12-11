@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Make My Marriage — Couple Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#271900",
+            "surface-tint": "#9a4152",
+            "on-error-container": "#93000a",
+            "surface-container-high": "#e7e9e6",
+            "tertiary": "#002c16",
+            "on-background": "#191c1b",
+            "error": "#ba1a1a",
+            "surface-container": "#edeeec",
+            "inverse-primary": "#ffb2bc",
+            "primary-container": "#6b1d2f",
+            "on-secondary-container": "#785c26",
+            "outline": "#877274",
+            "on-primary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "primary-fixed-dim": "#ffb2bc",
+            "surface-bright": "#f8faf8",
+            "secondary-fixed-dim": "#e6c180",
+            "surface-container-highest": "#e1e3e1",
+            "on-tertiary-fixed": "#00210f",
+            "secondary": "#755a23",
+            "on-surface": "#191c1b",
+            "secondary-fixed": "#ffdea6",
+            "tertiary-container": "#004425",
+            "surface-container-low": "#f2f4f2",
+            "tertiary-fixed": "#b2f1c5",
+            "error-container": "#ffdad6",
+            "inverse-surface": "#2e3130",
+            "on-tertiary-fixed-variant": "#145131",
+            "muted-gold": "#B8975A",
+            "on-primary-container": "#ee8495",
+            "primary-fixed": "#ffd9dd",
+            "secondary-container": "#fed894",
+            "on-secondary-fixed-variant": "#5b430d",
+            "background": "#f8faf8",
+            "on-primary-fixed": "#400013",
+            "tertiary-fixed-dim": "#97d4aa",
+            "on-primary-fixed-variant": "#7c2a3b",
+            "surface": "#f8faf8",
+            "surface-container-lowest": "#ffffff",
+            "surface-variant": "#e1e3e1",
+            "inverse-on-surface": "#f0f1ef",
+            "surface-warm": "#F8F6F2",
+            "outline-variant": "#dac0c2",
+            "surface-dim": "#d9dad8",
+            "surface-off-white": "#FAF9F6",
+            "on-secondary": "#ffffff",
+            "primary": "#4e051a",
+            "on-surface-variant": "#544244",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#76b189"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "3rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg": ["Playfair Display"],
+            "headline-sm": ["Playfair Display"],
+            "label-lg": ["Inter"],
+            "display-lg-mobile": ["Playfair Display"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "display-lg": ["Playfair Display"],
+            "headline-md": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "title-md": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .ambient-shadow {
+      box-shadow: 0 8px 24px rgba(28, 31, 30, 0.06);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-off-white text-on-surface font-body-md text-body-md antialiased min-h-screen flex justify-center">
+<!-- Mobile Shell Container (390px max-width, responsive down to 360px) -->
+<div class="w-full max-w-[390px] min-h-screen bg-surface-off-white relative flex flex-col">
+<!-- Sticky TopAppBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-4 py-3 bg-surface-off-white/90 backdrop-blur-md shadow-sm">
+<button aria-label="Open navigation menu" class="p-1.5 -ml-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface active:scale-95 transition-all duration-200 flex items-center justify-center" id="menu-open-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-sm text-headline-sm font-semibold text-primary-container tracking-tight">Make My Marriage</span>
+<button aria-label="Anjali profile" class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-lg text-label-lg font-semibold active:scale-95 transition-all duration-200" type="button">
+        A
+      </button>
+</header>
+<!-- Slide-out NavigationDrawer Backdrop -->
+<div class="fixed inset-0 z-40 bg-on-surface/30 backdrop-blur-xs hidden transition-opacity duration-200" id="drawer-backdrop"></div>
+<!-- Slide-out NavigationDrawer -->
+<aside class="fixed inset-y-0 left-0 z-50 w-72 bg-surface-container-lowest rounded-r-xl shadow-lg flex flex-col justify-between p-4 -translate-x-full transition-transform duration-300 ease-out" id="nav-drawer">
+<div class="flex flex-col gap-4 overflow-y-auto">
+<div class="flex items-center justify-between px-2 pt-1 pb-2">
+<span class="font-headline-sm text-headline-sm font-semibold text-primary-container">Make My Marriage</span>
+<button aria-label="Close navigation menu" class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all duration-200 flex items-center justify-center" id="menu-close-btn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<nav aria-label="Primary" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 bg-primary-fixed text-on-primary-fixed rounded-lg px-3 py-2 font-label-lg text-label-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant rounded-lg px-3 py-2 font-label-lg text-label-lg hover:bg-surface-container-low hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">event</span>
+<span>Events</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant rounded-lg px-3 py-2 font-label-lg text-label-lg hover:bg-surface-container-low hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Guests &amp; RSVP</span>
+</a>
+<a class="flex items-center justify-between text-on-surface-variant rounded-lg px-3 py-2 font-label-lg text-label-lg hover:bg-surface-container-low hover:text-on-surface transition-all duration-200" href="#">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined">fact_check</span>
+<span>Approvals (6)</span>
+</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant rounded-lg px-3 py-2 font-label-lg text-label-lg hover:bg-surface-container-low hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">photo_library</span>
+<span>Gallery</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant rounded-lg px-3 py-2 font-label-lg text-label-lg hover:bg-surface-container-low hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">live_tv</span>
+<span>Live stream</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant rounded-lg px-3 py-2 font-label-lg text-label-lg hover:bg-surface-container-low hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Expenses</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant rounded-lg px-3 py-2 font-label-lg text-label-lg hover:bg-surface-container-low hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">checklist</span>
+<span>Checklist</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant rounded-lg px-3 py-2 font-label-lg text-label-lg hover:bg-surface-container-low hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Guestbook</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant rounded-lg px-3 py-2 font-label-lg text-label-lg hover:bg-surface-container-low hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Signed-in user at bottom -->
+<div class="pt-3 mt-3 border-t border-muted-gold/25 flex items-center gap-3 px-2">
+<div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-lg text-label-lg font-semibold shrink-0">
+          A
+        </div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Anjali · Couple</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Make My Marriage</span>
+</div>
+</div>
+</aside>
+<!-- Main Stacked Content -->
+<main class="flex-1 px-4 pt-5 pb-10 flex flex-col gap-5">
+<!-- 1. Greeting & Action -->
+<section class="flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Good morning, Rahul &amp; Anjali</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Wedding on 14 February 2027 · City Palace Pavilion</p>
+</div>
+<div>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-primary-container text-primary-container font-label-lg text-label-lg hover:bg-primary-container/5 active:scale-98 transition-all duration-200" id="copy-invite-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+<span id="copy-invite-label">Copy invite link</span>
+</button>
+</div>
+</section>
+<!-- 2. Burgundy Countdown Card -->
+<section class="bg-primary-container text-on-primary rounded-xl p-5 ambient-shadow flex flex-col gap-4">
+<div class="flex flex-col gap-1">
+<span class="font-headline-md text-headline-md text-on-primary">68 days to go</span>
+<span class="font-body-sm text-body-sm text-primary-fixed">Next: Haldi · 12 Feb, 10:00 AM</span>
+</div>
+<div class="pt-3 border-t border-on-primary/15 grid grid-cols-4 gap-1.5">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+<span class="font-label-sm text-label-sm text-on-primary font-semibold">Haldi</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary-fixed pl-2.5">12 Feb</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary/40"></span>
+<span class="font-label-sm text-label-sm text-on-primary">Sangeet</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary-fixed pl-2.5">13 Feb</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary/40"></span>
+<span class="font-label-sm text-label-sm text-on-primary">Wedding</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary-fixed pl-2.5">14 Feb</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary/40"></span>
+<span class="font-label-sm text-label-sm text-on-primary">Reception</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary-fixed pl-2.5">15 Feb</span>
+</div>
+</div>
+</section>
+<!-- 3. 2x2 Stat Cards Grid -->
+<section class="grid grid-cols-2 gap-3">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 ambient-shadow flex flex-col justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Guests invited</span>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-on-surface">320</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">across 4 events</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 ambient-shadow flex flex-col justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Attending</span>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-on-surface">212</span>
+<span class="font-body-sm text-body-sm text-muted-gold font-medium">66% replied</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 ambient-shadow flex flex-col justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pending approvals</span>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-md text-headline-md text-on-surface">6</span>
+<a class="font-label-lg text-label-lg text-primary-container underline underline-offset-4 hover:text-primary" href="#approvals">Review</a>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-4 ambient-shadow flex flex-col justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Expenses</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface">₹8.4L total</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">₹6.1L paid · ₹2.3L unpaid</span>
+</div>
+</div>
+</section>
+<!-- 4. "Approvals waiting" Card -->
+<section class="bg-surface-container-lowest rounded-xl p-5 ambient-shadow flex flex-col gap-4" id="approvals">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Approvals waiting</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container/10 text-primary-container font-label-sm text-label-sm">6 pending</span>
+</div>
+<div class="flex flex-col divide-y divide-muted-gold/25">
+<div class="py-3 first:pt-0 flex flex-col gap-0.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Meera Kapoor</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">meera.kapoor@example.com</span>
+<span class="font-body-sm text-body-sm text-on-surface mt-1">Bride's aunt · Requesting +1 for Sangeet</span>
+</div>
+<div class="py-3 flex flex-col gap-0.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Vikram &amp; Neha Joshi</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">vikram.joshi@example.com</span>
+<span class="font-body-sm text-body-sm text-on-surface mt-1">Groom's college friend · Arriving 13 Feb morning</span>
+</div>
+<div class="py-3 last:pb-0 flex flex-col gap-0.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Rohan Deshmukh</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">rohan.d@example.com</span>
+<span class="font-body-sm text-body-sm text-on-surface mt-1">Cousin from Pune · Needs airport pickup</span>
+</div>
+</div>
+<button class="w-full py-2.5 px-4 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary active:scale-98 transition-all duration-200" type="button">
+          Review 6 requests
+        </button>
+</section>
+<!-- 5. "Events" List Card -->
+<section class="bg-surface-container-lowest rounded-xl p-5 ambient-shadow flex flex-col gap-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Events</h2>
+<div class="flex flex-col divide-y divide-muted-gold/25">
+<div class="py-3 first:pt-0 flex items-start justify-between gap-3">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Haldi</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">12 Feb · 10:00 AM</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Courtyard Lawn</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-off-white border border-muted-gold/30 text-on-surface font-label-sm text-label-sm shrink-0">148 attending</span>
+</div>
+<div class="py-3 flex items-start justify-between gap-3">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Sangeet</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">13 Feb · 7:00 PM</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Darbar Hall</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-off-white border border-muted-gold/30 text-on-surface font-label-sm text-label-sm shrink-0">196 attending</span>
+</div>
+<div class="py-3 flex items-start justify-between gap-3">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Wedding</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">14 Feb · 4:30 PM</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">City Palace Pavilion</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-off-white border border-muted-gold/30 text-on-surface font-label-sm text-label-sm shrink-0">212 attending</span>
+</div>
+<div class="py-3 last:pb-0 flex items-start justify-between gap-3">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Reception</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">15 Feb · 8:00 PM</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Crystal Ballroom</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-off-white border border-muted-gold/30 text-on-surface font-label-sm text-label-sm shrink-0">184 attending</span>
+</div>
+</div>
+</section>
+<!-- 6. "Planning checklist" Card -->
+<section class="bg-surface-container-lowest rounded-xl p-5 ambient-shadow flex flex-col gap-4">
+<div class="flex items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Planning checklist</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">24 of 40 done</span>
+</div>
+<!-- Progress Ring (60%) -->
+<div class="relative w-14 h-14 flex items-center justify-center shrink-0">
+<svg class="w-14 h-14 -rotate-90" viewbox="0 0 56 56">
+<circle cx="28" cy="28" fill="none" r="23" stroke="#e7e9e6" stroke-width="5"></circle>
+<circle cx="28" cy="28" fill="none" r="23" stroke="#6b1d2f" stroke-dasharray="144.5" stroke-dashoffset="57.8" stroke-linecap="round" stroke-width="5"></circle>
+</svg>
+<span class="absolute font-label-sm text-label-sm text-primary-container font-semibold">60%</span>
+</div>
+</div>
+<div class="flex flex-col divide-y divide-muted-gold/25">
+<div class="py-2.5 first:pt-0 flex items-center justify-between gap-2">
+<span class="font-body-sm text-body-sm text-on-surface">Finalize Haldi floral &amp; seating layout</span>
+<span class="font-label-sm text-label-sm text-muted-gold shrink-0">Due 18 Jan</span>
+</div>
+<div class="py-2.5 flex items-center justify-between gap-2">
+<span class="font-body-sm text-body-sm text-on-surface">Confirm airport shuttle schedule with vendor</span>
+<span class="font-label-sm text-label-sm text-muted-gold shrink-0">Due 25 Jan</span>
+</div>
+<div class="py-2.5 last:pb-0 flex items-center justify-between gap-2">
+<span class="font-body-sm text-body-sm text-on-surface">Approve Sangeet sound &amp; lighting cue sheet</span>
+<span class="font-label-sm text-label-sm text-muted-gold shrink-0">Due 02 Feb</span>
+</div>
+</div>
+</section>
+<!-- 7. "Expenses by event" Card -->
+<section class="bg-surface-container-lowest rounded-xl p-5 ambient-shadow flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Expenses by event</h2>
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>Paid
+            </span>
+<span class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-muted-gold/40"></span>Unpaid
+            </span>
+</div>
+</div>
+<div class="flex flex-col gap-3.5">
+<!-- Haldi -->
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-baseline">
+<span class="font-label-lg text-label-lg text-on-surface">Haldi</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">₹1.2L paid · ₹0.3L unpaid</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden flex">
+<div class="h-full bg-primary-container" style="width: 80%;"></div>
+<div class="h-full bg-muted-gold/40" style="width: 20%;"></div>
+</div>
+</div>
+<!-- Sangeet -->
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-baseline">
+<span class="font-label-lg text-label-lg text-on-surface">Sangeet</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">₹1.8L paid · ₹0.6L unpaid</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden flex">
+<div class="h-full bg-primary-container" style="width: 75%;"></div>
+<div class="h-full bg-muted-gold/40" style="width: 25%;"></div>
+</div>
+</div>
+<!-- Wedding -->
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-baseline">
+<span class="font-label-lg text-label-lg text-on-surface">Wedding</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">₹2.1L paid · ₹0.9L unpaid</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden flex">
+<div class="h-full bg-primary-container" style="width: 70%;"></div>
+<div class="h-full bg-muted-gold/40" style="width: 30%;"></div>
+</div>
+</div>
+<!-- Reception -->
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-baseline">
+<span class="font-label-lg text-label-lg text-on-surface">Reception</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">₹1.0L paid · ₹0.5L unpaid</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden flex">
+<div class="h-full bg-primary-container" style="width: 67%;"></div>
+<div class="h-full bg-muted-gold/40" style="width: 33%;"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. "Gallery" Card -->
+<section class="bg-surface-container-lowest rounded-xl p-5 ambient-shadow flex flex-col gap-4">
+<div class="flex items-center justify-between gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Gallery</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container/10 text-primary-container font-label-sm text-label-sm" id="gallery-status-badge">Not shared yet</span>
+</div>
+<div class="flex items-center justify-between gap-3 py-1">
+<label class="font-body-md text-body-md text-on-surface cursor-pointer" for="gallery-toggle">Share gallery with guests</label>
+<button aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-surface-container-high transition-colors duration-200 focus:outline-none" id="gallery-toggle" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface-container-lowest shadow-sm transition duration-200 translate-x-0" id="gallery-toggle-knob"></span>
+</button>
+</div>
+<div class="pt-3 border-t border-muted-gold/25 flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-muted-gold">photo_library</span>
+<span class="font-body-sm text-body-sm">142 photos · 3 uploaders</span>
+</div>
+</section>
+<!-- 9. "Recent guestbook wishes" Card -->
+<section class="bg-surface-container-lowest rounded-xl p-5 ambient-shadow flex flex-col gap-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recent guestbook wishes</h2>
+<div class="flex flex-col gap-3">
+<div class="p-4 rounded-lg bg-surface-off-white border border-muted-gold/25 flex flex-col gap-1.5">
+<span class="font-label-lg text-label-lg text-primary-container font-semibold">Auntie Kavita &amp; Uncle Suresh</span>
+<p class="font-body-sm text-body-sm text-on-surface">"Wishing you both a lifetime of laughter, warmth, and quiet Sunday mornings together. Cannot wait to celebrate in Udaipur!"</p>
+</div>
+<div class="p-4 rounded-lg bg-surface-off-white border border-muted-gold/25 flex flex-col gap-1.5">
+<span class="font-label-lg text-label-lg text-primary-container font-semibold">Siddharth Rao</span>
+<p class="font-body-sm text-body-sm text-on-surface">"From college canteen debates to City Palace Pavilion—so thrilled to witness this chapter begin for Rahul and Anjali."</p>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+    const menuOpenBtn = document.getElementById('menu-open-btn');
+    const menuCloseBtn = document.getElementById('menu-close-btn');
+    const navDrawer = document.getElementById('nav-drawer');
+    const drawerBackdrop = document.getElementById('drawer-backdrop');
+
+    function openDrawer() {
+      navDrawer.classList.remove('-translate-x-full');
+      drawerBackdrop.classList.remove('hidden');
+    }
+
+    function closeDrawer() {
+      navDrawer.classList.add('-translate-x-full');
+      drawerBackdrop.classList.add('hidden');
+    }
+
+    menuOpenBtn.addEventListener('click', openDrawer);
+    menuCloseBtn.addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+
+    const copyBtn = document.getElementById('copy-invite-btn');
+    const copyLabel = document.getElementById('copy-invite-label');
+    copyBtn.addEventListener('click', () => {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText('https://makemymarriage.app/rahul-anjali').catch(() => {});
+      }
+      copyLabel.textContent = 'Invite link copied';
+      setTimeout(() => {
+        copyLabel.textContent = 'Copy invite link';
+      }, 2000);
+    });
+
+    const galleryToggle = document.getElementById('gallery-toggle');
+    const galleryKnob = document.getElementById('gallery-toggle-knob');
+    const galleryBadge = document.getElementById('gallery-status-badge');
+
+    galleryToggle.addEventListener('click', () => {
+      const isChecked = galleryToggle.getAttribute('aria-checked') === 'true';
+      const nextState = !isChecked;
+      galleryToggle.setAttribute('aria-checked', String(nextState));
+      if (nextState) {
+        galleryToggle.classList.remove('bg-surface-container-high');
+        galleryToggle.classList.add('bg-primary-container');
+        galleryKnob.classList.remove('translate-x-0');
+        galleryKnob.classList.add('translate-x-5');
+        galleryBadge.textContent = 'Shared with guests';
+      } else {
+        galleryToggle.classList.add('bg-surface-container-high');
+        galleryToggle.classList.remove('bg-primary-container');
+        galleryKnob.classList.add('translate-x-0');
+        galleryKnob.classList.remove('translate-x-5');
+        galleryBadge.textContent = 'Not shared yet';
+      }
+    });
+  </script>
+</body></html>
