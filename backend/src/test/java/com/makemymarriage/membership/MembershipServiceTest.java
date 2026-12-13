@@ -22,6 +22,7 @@ class MembershipServiceTest {
     @Test
     void createsTheAdminMembershipInLowerCase() {
         when(repository.findByWeddingIdAndEmail(wedding, "owner@example.com")).thenReturn(Optional.empty());
+        when(repository.findFirstByWeddingIdAndRole(wedding, Role.ADMIN)).thenReturn(Optional.empty());
 
         service.ensureAdmin(wedding, " Owner@Example.com ");
 
@@ -42,6 +43,55 @@ class MembershipServiceTest {
 
         service.ensureAdmin(wedding, "owner@example.com");
 
+        verify(repository, never()).save(any());
+    }
+
+    @Test
+    void reApprovesTheAdmin() {
+        Membership admin = new Membership(wedding, "owner@example.com", Role.ADMIN, MembershipStatus.REJECTED,
+                MembershipSource.ADMIN_EMAIL);
+        when(repository.findByWeddingIdAndEmail(wedding, "owner@example.com")).thenReturn(Optional.of(admin));
+
+        service.ensureAdmin(wedding, "owner@example.com");
+
+        assertThat(admin.getStatus()).isEqualTo(MembershipStatus.APPROVED);
+        verify(repository).save(admin);
+    }
+
+    @Test
+    void leavesAGuestMembershipForTheAdminEmailAlone() {
+        Membership guest = new Membership(wedding, "owner@example.com", Role.GUEST, MembershipStatus.PENDING,
+                MembershipSource.INVITE_LINK);
+        when(repository.findByWeddingIdAndEmail(wedding, "owner@example.com")).thenReturn(Optional.of(guest));
+
+        service.ensureAdmin(wedding, "owner@example.com");
+
+        assertThat(guest.getRole()).isEqualTo(Role.GUEST);
+        verify(repository, never()).save(any());
+    }
+
+    @Test
+    void neverMakesASecondAdmin() {
+        Membership admin = new Membership(wedding, "old@example.com", Role.ADMIN, MembershipStatus.APPROVED,
+                MembershipSource.ADMIN_EMAIL);
+        when(repository.findByWeddingIdAndEmail(wedding, "new@example.com")).thenReturn(Optional.empty());
+        when(repository.findFirstByWeddingIdAndRole(wedding, Role.ADMIN)).thenReturn(Optional.of(admin));
+
+        service.ensureAdmin(wedding, "new@example.com");
+
+        verify(repository, never()).save(any());
+    }
+
+    @Test
+    void leavesAStaffMembershipForTheAdminEmailAlone() {
+        Membership couple = new Membership(wedding, "couple@example.com", Role.COUPLE, MembershipStatus.APPROVED,
+                MembershipSource.ADDED_BY_ADMIN);
+        when(repository.findByWeddingIdAndEmail(wedding, "couple@example.com")).thenReturn(Optional.of(couple));
+        when(repository.findFirstByWeddingIdAndRole(wedding, Role.ADMIN)).thenReturn(Optional.empty());
+
+        service.ensureAdmin(wedding, "couple@example.com");
+
+        assertThat(couple.getRole()).isEqualTo(Role.COUPLE);
         verify(repository, never()).save(any());
     }
 

@@ -20,10 +20,28 @@ public class MembershipService {
         this.memberships = memberships;
     }
 
-    /** Creates the admin's membership for ADMIN_EMAIL if there is none for that email. */
+    /**
+     * Makes sure ADMIN_EMAIL has the wedding's one approved ADMIN membership: it is
+     * created if no admin exists yet, and re-approved if needed. Nothing else is
+     * changed automatically: if another email is already the admin, or this email
+     * already has another role, a warning is logged and the data is left alone.
+     */
     public void ensureAdmin(ObjectId weddingId, String adminEmail) {
         String email = Emails.normalize(adminEmail);
-        if (memberships.findByWeddingIdAndEmail(weddingId, email).isPresent()) {
+        Membership existing = memberships.findByWeddingIdAndEmail(weddingId, email).orElse(null);
+        if (existing != null && existing.getRole() == Role.ADMIN) {
+            if (!existing.isApproved()) {
+                existing.approve();
+                memberships.save(existing);
+            }
+            return;
+        }
+        if (existing != null) {
+            log.warn("ADMIN_EMAIL already has a {} membership; it was not made the admin", existing.getRole());
+            return;
+        }
+        if (memberships.findFirstByWeddingIdAndRole(weddingId, Role.ADMIN).isPresent()) {
+            log.warn("ADMIN_EMAIL names a different account than the existing admin; nothing was changed");
             return;
         }
         memberships.save(new Membership(weddingId, email, Role.ADMIN, MembershipStatus.APPROVED,

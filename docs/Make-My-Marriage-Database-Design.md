@@ -62,7 +62,7 @@ Who has which role in a wedding, and their approval state.
 | `userId` | ObjectId | No | Empty until that email first signs in |
 | `role` | enum | Yes | `ADMIN`, `COUPLE`, `PHOTOGRAPHER`, `GUEST` |
 | `status` | enum | Yes | `PENDING`, `APPROVED`, `REJECTED` |
-| `source` | enum | Yes | `ADMIN_EMAIL` (first admin), `ADDED_BY_ADMIN` (staff), `PRE_ADDED_GUEST` (email was on the guest list), `INVITE_LINK` (needed approval) |
+| `source` | enum | Yes | `ADMIN_EMAIL` (the admin, from the `ADMIN_EMAIL` setting), `ADDED_BY_ADMIN` (staff), `PRE_ADDED_GUEST` (email was on the guest list), `INVITE_LINK` (needed approval) |
 | `guestId` | ObjectId | No | Set for an approved guest; points to their `guests` entry |
 | `familyNote` | string | No | Up to 200 characters, typed by the guest on the pending screen |
 | `decidedBy`, `decidedAt` | ObjectId, Date | No | Who approved or rejected, and when |
@@ -234,7 +234,7 @@ db.rsvps.aggregate([
 | An event | Not allowed: events are hidden, never deleted |
 | An expense, task or wish | Deletes only that document |
 
-**Seeding.** On first start, the app creates the real wedding with its four events marked `hidden`. Event date, time and venue may be empty while an event is hidden; the app refuses to unhide an event until they are filled in. It also adds the starter planning checklist (PRD A10) and the admin membership from `ADMIN_EMAIL`.
+**Seeding.** On first start, the app creates the real wedding with its four events marked `hidden`. Event date, time and venue may be empty while an event is hidden; the app refuses to unhide an event until they are filled in. It also adds the starter planning checklist (PRD A10). At every start, it makes sure `ADMIN_EMAIL` has the one approved `ADMIN` membership: it creates one if no admin exists yet, and re-approves it if needed. It changes nothing, and logs a warning, if another email is already the admin or `ADMIN_EMAIL` already has another role.
 
 **Demo data.** A JSON file in the app's resources holds "Rahul's marriage": four events, about 40 guests with mixed RSVPs, about 20 photos, expenses, a partly ticked checklist and about 10 wishes. On start, the app loads it if the `demo` wedding does not exist. All demo names are made up. The demo photos are AI-generated images of no real person, uploaded once to R2 under the demo wedding's own prefix. Because the demo is `readOnly`, its data never changes and never mixes with the real wedding's.
 

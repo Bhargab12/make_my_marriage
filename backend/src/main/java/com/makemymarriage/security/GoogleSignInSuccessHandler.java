@@ -54,18 +54,21 @@ class GoogleSignInSuccessHandler implements AuthenticationSuccessHandler {
         // Memberships are matched by email, so the email must be one Google has verified.
         if (!Boolean.TRUE.equals(google.getEmailVerified()) || google.getEmail() == null) {
             log.warn("Refused a Google sign-in without a verified email");
-            SecurityContextHolder.clearContext();
-            HttpSession session = request.getSession(false);
-            if (session != null) {
-                session.invalidate();
-            }
-            response.sendRedirect("/sign-in?error");
+            fail(request, response);
             return;
         }
 
-        User user = users.recordSignIn(google.getSubject(), google.getEmail(), google.getFullName(),
-                google.getPicture());
-        memberships.matchAtSignIn(wedding.currentWeddingId(), user.getId(), user.getEmail());
+        User user;
+        try {
+            user = users.recordSignIn(google.getSubject(), google.getEmail(), google.getFullName(),
+                    google.getPicture());
+            memberships.matchAtSignIn(wedding.currentWeddingId(), user.getId(), user.getEmail());
+        } catch (RuntimeException e) {
+            // The type only: database messages can contain the email (privacy rule).
+            log.error("Could not record a sign-in: {}", e.getClass().getName());
+            fail(request, response);
+            return;
+        }
 
         SignedInUser principal = new SignedInUser(user.getId().toHexString());
         SecurityContext context = SecurityContextHolder.createEmptyContext();
@@ -74,5 +77,19 @@ class GoogleSignInSuccessHandler implements AuthenticationSuccessHandler {
         contextRepository.saveContext(context, request, response);
 
         response.sendRedirect("/");
+    }
+
+    /**
+     * Spring has already put Google's authentication (with its ID token) in the
+     * session; ending the session means it is never stored. The document saved
+     * before sign-in, which holds only the sign-in request, expires on its own.
+     */
+    private static void fail(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        SecurityContextHolder.clearContext();
+        HttpSession session = request.getSession(false);
+        if (session != null) {
+            session.invalidate();
+        }
+        response.sendRedirect("/sign-in?error");
     }
 }

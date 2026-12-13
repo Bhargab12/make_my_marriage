@@ -115,6 +115,31 @@ class SecurityRulesTest {
     }
 
     @Test
+    void meForADeletedUserSaysNobodyIsSignedIn() throws Exception {
+        when(users.findById(USER)).thenReturn(Optional.empty());
+        mvc.perform(get("/api/me").with(signedIn()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.user").isEmpty());
+    }
+
+    @Test
+    void wrongMethodKeepsItsStatus() throws Exception {
+        giveMembership(Role.ADMIN, MembershipStatus.APPROVED);
+        Cookie token = mvc.perform(get("/api/me").with(signedIn()))
+                .andReturn().getResponse().getCookie("XSRF-TOKEN");
+        mvc.perform(post("/api/me").with(signedIn()).cookie(token).header("X-XSRF-TOKEN", token.getValue()))
+                .andExpect(status().isMethodNotAllowed())
+                .andExpect(jsonPath("$.code").value("BAD_REQUEST"));
+    }
+
+    @Test
+    void refusedAnonymousApiCallsCreateNoSession() throws Exception {
+        mvc.perform(get("/api/guests").accept("*/*"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(result -> assertThat(result.getRequest().getSession(false)).isNull());
+    }
+
+    @Test
     void meShowsTheMembership() throws Exception {
         giveMembership(Role.ADMIN, MembershipStatus.APPROVED);
         mvc.perform(get("/api/me").with(signedIn()))

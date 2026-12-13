@@ -56,7 +56,11 @@ function HomeRoute() {
 
   const { me, signOut } = session
   if (!me) return <LandingPage />
-  const onSignOut = () => void signOut()
+  const onSignOut = () => {
+    void signOut().then((ok) => {
+      if (!ok) window.alert('Signing out did not work. Please try again in a moment.')
+    })
+  }
   switch (me.membership?.status) {
     case 'APPROVED':
       return <SignedInHomePage me={me} onSignOut={onSignOut} />

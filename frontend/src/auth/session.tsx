@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { ApiError } from '../api/client.ts'
 import { fetchMe, signOut as postSignOut, type Me } from './me.ts'
 
 // Loads GET /api/me once when the app starts and shares it with every page.
@@ -6,7 +7,7 @@ import { fetchMe, signOut as postSignOut, type Me } from './me.ts'
 type Session =
   | { state: 'loading' }
   | { state: 'error'; retry: () => void }
-  | { state: 'ready'; me: Me | null; signOut: () => Promise<void>; reload: () => Promise<void> }
+  | { state: 'ready'; me: Me | null; signOut: () => Promise<boolean>; reload: () => Promise<void> }
 
 const SessionContext = createContext<Session>({ state: 'loading' })
 
@@ -34,13 +35,24 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  /** Signs out; resolves to false if sign-out failed for any reason. Never throws. */
   const signOut = useCallback(async () => {
+    let ok = true
     try {
       await postSignOut()
-    } finally {
-      // A fresh /api/me also gets a new CSRF cookie for the signed-out session.
-      await reload()
+    } catch (e) {
+      try {
+        if (!(e instanceof ApiError && e.code === 'CSRF_INVALID')) throw e
+        // The CSRF cookie was missing or stale: /api/me issues a fresh one, then try once more.
+        await fetchMe()
+        await postSignOut()
+      } catch {
+        ok = false
+      }
     }
+    // A fresh /api/me also gets a new CSRF cookie for the signed-out session.
+    await reload()
+    return ok
   }, [reload])
 
   let session: Session

@@ -10,6 +10,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.intercept.AuthorizationFilter;
 import org.springframework.security.web.authentication.SimpleUrlAuthenticationFailureHandler;
 import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
+import org.springframework.security.web.savedrequest.NullRequestCache;
 
 import com.makemymarriage.common.WeddingContext;
 import com.makemymarriage.membership.MembershipService;
@@ -46,6 +47,9 @@ class SecurityConfig {
                         .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT)))
                 // XSRF-TOKEN cookie, sent back by React in the X-XSRF-TOKEN header.
                 .csrf(csrf -> csrf.spa())
+                // Sign-in always lands on "/", so refused requests are not remembered
+                // (remembering them would create a session for every anonymous API call).
+                .requestCache(cache -> cache.requestCache(new NullRequestCache()))
                 .exceptionHandling(e -> e
                         .authenticationEntryPoint(errors)
                         .accessDeniedHandler(errors))

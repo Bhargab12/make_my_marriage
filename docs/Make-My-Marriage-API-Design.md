@@ -383,7 +383,7 @@ Every error uses the body shape from Conventions. The React app picks its screen
 | Status | Code | When |
 | --- | --- | --- |
 | 400 | `VALIDATION_FAILED` | A field is missing or wrong; `fields` says which |
-| 400 | `BAD_REQUEST` | The body is not valid JSON or a query value is malformed |
+| 400 | `BAD_REQUEST` | The body is not valid JSON or a query value is malformed. Wrong method (`405`) or content type (`415`) also use this code, with their own status |
 | 401 | `NOT_SIGNED_IN` | No session; the app sends the user to Google sign-in |
 | 403 | `NOT_APPROVED` | Signed in but pending, rejected or not invited |
 | 403 | `FORBIDDEN` | The role cannot do this (for example a guest opening expenses) |

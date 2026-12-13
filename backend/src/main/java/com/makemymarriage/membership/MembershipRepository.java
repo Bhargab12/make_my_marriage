@@ -10,4 +10,6 @@ interface MembershipRepository extends MongoRepository<Membership, ObjectId> {
     Optional<Membership> findByWeddingIdAndEmail(ObjectId weddingId, String email);
 
     Optional<Membership> findByWeddingIdAndUserId(ObjectId weddingId, ObjectId userId);
+
+    Optional<Membership> findFirstByWeddingIdAndRole(ObjectId weddingId, Role role);
 }

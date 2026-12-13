@@ -17,6 +17,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
@@ -75,6 +76,21 @@ class GoogleSignInSuccessHandlerTest {
                 .getAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY);
         assertThat(saved.getAuthentication().getPrincipal()).isEqualTo(new SignedInUser(userId.toHexString()));
         assertThat(saved.getAuthentication().getAuthorities()).isEmpty();
+    }
+
+    @Test
+    void aDatabaseFailureLeavesNothingFromGoogleInTheSession() throws Exception {
+        when(users.recordSignIn(any(), any(), any(), any())).thenThrow(new IllegalStateException("database down"));
+        MockHttpServletRequest request = new MockHttpServletRequest();
+        MockHttpSession session = new MockHttpSession();
+        request.setSession(session);
+        MockHttpServletResponse response = new MockHttpServletResponse();
+
+        handler.onAuthenticationSuccess(request, response, google(true));
+
+        assertThat(response.getRedirectedUrl()).isEqualTo("/sign-in?error");
+        assertThat(session.isInvalid()).isTrue();
+        assertThat(SecurityContextHolder.getContext().getAuthentication()).isNull();
     }
 
     @Test

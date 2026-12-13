@@ -61,7 +61,7 @@ Every request except the landing page, the sign-in page, the public stream page 
 
 **Sign-in.** Spring Security's `oauth2Login` handles the Google redirect. On success, a handler upserts the `users` document by Google `sub` and keeps a server session (cookie `SESSION`, `HttpOnly`, `Secure`, `SameSite=Lax`, 30 days). The session holds only our user id, never Google's tokens. Sessions are stored in MongoDB through Spring Session, so a Render restart does not sign everyone out. Spring Session 4 has no MongoDB module, so a small store in the `security` package (`MongoSessionRepository`) saves them; Spring Session's filter does the rest. CSRF protection stays on, using a cookie token that React sends back in a header.
 
-**First admin.** The env var `ADMIN_EMAIL` names the admin. The first time that Google account signs in, the app creates its `ADMIN` membership. The admin then adds the bride, groom and photographer by email; their memberships are created `APPROVED` and match on first sign-in.
+**First admin.** The env var `ADMIN_EMAIL` names the admin. At every start the app makes sure that email has the approved `ADMIN` membership, creating it if no admin exists yet, and the first sign-in with that Google account links to it. The admin then adds the bride, groom and photographer by email; their memberships are created `APPROVED` and match on first sign-in.
 
 **Matching at sign-in.** At every sign-in the app looks for a membership with the user's email in the real wedding and fills in its `userId`. If there is none but a guest-list entry has that email, it creates an `APPROVED` guest membership linked to that entry. So staff and pre-added guests get in just by signing in, with or without the invite link.
 

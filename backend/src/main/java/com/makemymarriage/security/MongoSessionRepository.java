@@ -1,12 +1,19 @@
 package com.makemymarriage.security;
 
+import static org.springframework.data.mongodb.core.query.Criteria.where;
+import static org.springframework.data.mongodb.core.query.Query.query;
+
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.core.serializer.support.DeserializingConverter;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.core.serializer.support.SerializingConverter;
 import org.springframework.data.mongodb.core.MongoOperations;
+import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.session.MapSession;
 import org.springframework.session.SessionRepository;
 
@@ -16,7 +23,9 @@ import org.springframework.session.SessionRepository;
  * place: Spring Session's filter does the cookie and request work, and this class
  * only loads, saves and deletes {@link SessionDocument}s.
  */
-class MongoSessionRepository implements SessionRepository<MapSession> {
+class MongoSessionRepository implements SessionRepository<MongoSession> {
+
+    private static final Logger log = LoggerFactory.getLogger(MongoSessionRepository.class);
 
     private final MongoOperations mongo;
     private final Duration maxInactive;
@@ -30,28 +39,56 @@ class MongoSessionRepository implements SessionRepository<MapSession> {
     }
 
     @Override
-    public MapSession createSession() {
+    public MongoSession createSession() {
         MapSession session = new MapSession();
         session.setMaxInactiveInterval(maxInactive);
-        return session;
+        return new MongoSession(session, false);
     }
 
     @Override
-    public void save(MapSession session) {
-        // Sign-in changes the session id (session fixation protection): drop the old one.
-        if (!session.getId().equals(session.getOriginalId())) {
+    public void save(MongoSession session) {
+        boolean idChanged = !session.getId().equals(session.getOriginalId());
+        if (idChanged) {
+            // Sign-in changes the session id (session fixation protection): drop the old one.
             deleteById(session.getOriginalId());
         }
-        mongo.save(toDocument(session));
+        SessionDocument document = toDocument(session);
+        boolean inserted = false;
+        if (!session.isStored() || idChanged) {
+            try {
+                mongo.insert(document);
+                inserted = true;
+            } catch (DuplicateKeyException e) {
+                // A retried save of a session that did get stored: update it instead.
+            }
+        }
+        if (!inserted) {
+            // Update only: if sign-out deleted the session meanwhile, it stays deleted.
+            mongo.updateFirst(query(where("_id").is(document.id)), new Update()
+                    .set("lastAccessedAt", document.lastAccessedAt)
+                    .set("maxInactiveSeconds", document.maxInactiveSeconds)
+                    .set("expireAt", document.expireAt)
+                    .set("attributes", document.attributes), SessionDocument.class);
+        }
+        session.markStored();
     }
 
     @Override
-    public MapSession findById(String id) {
+    public MongoSession findById(String id) {
         SessionDocument document = mongo.findById(id, SessionDocument.class);
         if (document == null) {
             return null;
         }
-        MapSession session = toSession(document);
+        MongoSession session;
+        try {
+            session = toSession(document);
+        } catch (RuntimeException e) {
+            // A class changed since the session was saved (for example after an upgrade):
+            // start the visitor on a fresh session instead of failing every request.
+            log.warn("Dropped a session that could not be read: {}", e.getClass().getSimpleName());
+            deleteById(id);
+            return null;
+        }
         if (session.isExpired()) {
             deleteById(id);
             return null;
@@ -61,12 +98,10 @@ class MongoSessionRepository implements SessionRepository<MapSession> {
 
     @Override
     public void deleteById(String id) {
-        SessionDocument document = new SessionDocument();
-        document.id = id;
-        mongo.remove(document);
+        mongo.remove(query(where("_id").is(id)), SessionDocument.class);
     }
 
-    SessionDocument toDocument(MapSession session) {
+    SessionDocument toDocument(MongoSession session) {
         Map<String, Object> attributes = new HashMap<>();
         for (String name : session.getAttributeNames()) {
             attributes.put(name, session.getAttribute(name));
@@ -82,7 +117,7 @@ class MongoSessionRepository implements SessionRepository<MapSession> {
     }
 
     @SuppressWarnings("unchecked")
-    MapSession toSession(SessionDocument document) {
+    MongoSession toSession(SessionDocument document) {
         MapSession session = new MapSession(document.id);
         session.setCreationTime(document.createdAt);
         session.setLastAccessedTime(document.lastAccessedAt);
@@ -91,6 +126,6 @@ class MongoSessionRepository implements SessionRepository<MapSession> {
             Map<String, Object> attributes = (Map<String, Object>) deserializer.convert(document.attributes);
             attributes.forEach(session::setAttribute);
         }
-        return session;
+        return new MongoSession(session, true);
     }
 }

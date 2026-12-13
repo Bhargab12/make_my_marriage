@@ -52,6 +52,10 @@ public class Membership {
         this.userId = userId;
     }
 
+    void approve() {
+        this.status = MembershipStatus.APPROVED;
+    }
+
     public boolean isApproved() {
         return status == MembershipStatus.APPROVED;
     }

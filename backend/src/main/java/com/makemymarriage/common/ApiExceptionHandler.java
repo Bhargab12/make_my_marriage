@@ -11,10 +11,15 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.ErrorResponse;
+import org.springframework.web.ErrorResponseException;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.validation.method.ParameterErrors;
+import org.springframework.web.bind.MissingServletRequestParameterException;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
-import org.springframework.web.servlet.resource.NoResourceFoundException;
 
+import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 
 /** Turns exceptions from controllers into the API's error body. */
@@ -42,9 +47,53 @@ public class ApiExceptionHandler {
         return ResponseEntity.badRequest().body(new ApiError("BAD_REQUEST", "The request could not be read."));
     }
 
-    @ExceptionHandler(NoResourceFoundException.class)
-    ResponseEntity<ApiError> notFound() {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ApiError("NOT_FOUND", "Not found."));
+    /**
+     * Method validation: constraints on @RequestParam or @PathVariable values, and
+     * on a @Valid body in the same method. Body errors are keyed by field name.
+     */
+    @ExceptionHandler(HandlerMethodValidationException.class)
+    ResponseEntity<ApiError> parameterValidation(HandlerMethodValidationException e) {
+        Map<String, String> fields = new LinkedHashMap<>();
+        e.getParameterValidationResults().forEach(result -> {
+            if (result instanceof ParameterErrors errors) {
+                errors.getFieldErrors().forEach(f -> fields.putIfAbsent(f.getField(), f.getDefaultMessage()));
+            } else {
+                result.getResolvableErrors().forEach(error -> fields.putIfAbsent(
+                        result.getMethodParameter().getParameterName(), error.getDefaultMessage()));
+            }
+        });
+        return ResponseEntity.badRequest()
+                .body(new ApiError("VALIDATION_FAILED", "Some fields need fixing.", fields));
+    }
+
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    ResponseEntity<ApiError> missingParameter(MissingServletRequestParameterException e) {
+        return ResponseEntity.badRequest().body(new ApiError("VALIDATION_FAILED", "Some fields need fixing.",
+                Map.of(e.getParameterName(), "is required")));
+    }
+
+    /**
+     * Spring MVC's own errors (no such route, wrong method, wrong content type)
+     * keep their status code and headers, such as Allow on a 405. Server-side ones
+     * are logged like any unexpected error. App code throws ApiException, with its
+     * own code, rather than ResponseStatusException.
+     */
+    @ExceptionHandler({ ServletException.class, ErrorResponseException.class })
+    ResponseEntity<ApiError> framework(Exception e, HttpServletRequest request) {
+        if (!(e instanceof ErrorResponse errorResponse)) {
+            return unexpected(e, request);
+        }
+        HttpStatus status = HttpStatus.resolve(errorResponse.getStatusCode().value());
+        if (status == null || status.is5xxServerError()) {
+            return unexpected(e, request);
+        }
+        ApiError body = switch (status) {
+            case NOT_FOUND -> new ApiError("NOT_FOUND", "Not found.");
+            case UNAUTHORIZED -> new ApiError("NOT_SIGNED_IN", "Please sign in.");
+            case FORBIDDEN -> new ApiError("FORBIDDEN", "You do not have access to this.");
+            default -> new ApiError("BAD_REQUEST", "The request could not be handled.");
+        };
+        return ResponseEntity.status(status).headers(errorResponse.getHeaders()).body(body);
     }
 
     /** A @PreAuthorize rule refused the caller's role. */
