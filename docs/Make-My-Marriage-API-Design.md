@@ -6,7 +6,7 @@ Dec 8, 2026 · @Bhargab · Updated Dec 10, 2026
 
 The API is JSON over HTTPS under `/api`, served by the same Spring Boot app as the React pages. It follows the [system design](https://claude.ai/artifact/WbnFksbUQnC1MoZnsio1QV) and the [database design](https://claude.ai/artifact/WkKts7qeboNuPxK89PDZm5).
 
-- **Sign-in.** Google sign-in starts at `/oauth2/authorization/google` and returns to `/login/oauth2/code/google`; Spring Security owns both. After that, the browser sends the `JSESSIONID` cookie on every call. Calls without a session get `401`.
+- **Sign-in.** Google sign-in starts at `/oauth2/authorization/google` and returns to `/login/oauth2/code/google`; Spring Security owns both. After that, the browser sends the `SESSION` cookie on every call. Calls without a session get `401`, except `GET /api/me` and the public stream.
 - **Approval gate.** A signed-in user without an `APPROVED` membership can call only `GET /api/me`, `POST /api/join/{inviteCode}`, `POST /logout` and the demo routes. Anything else returns `403` with code `NOT_APPROVED`.
 - **CSRF.** Every `POST`, `PUT`, `PATCH` and `DELETE` must send the `X-XSRF-TOKEN` header, copied from the `XSRF-TOKEN` cookie. Spring Security checks it.
 - **Ids.** MongoDB `ObjectId` values are sent as 24-character hex strings.
@@ -34,7 +34,7 @@ Forty-five endpoints cover the whole product. In the Who column, A is admin, C i
 
 | Area | Method | Path | Who |
 | --- | --- | --- | --- |
-| Session | GET | `/api/me` | Signed in |
+| Session | GET | `/api/me` | Anyone |
 | Session | POST | `/logout` | Signed in |
 | Join | POST | `/api/join/{inviteCode}` | Signed in |
 | Approvals | GET | `/api/approvals` | A, C |
@@ -94,6 +94,8 @@ The React app calls this first on every page load to decide what to show: the fu
 ```
 
 `membership` is `null` for a user who is neither staff nor on the guest list and has not joined through an invite link. Staff and pre-added guests are matched by email at sign-in, so they never need the link.
+
+For a visitor who is not signed in, both `user` and `membership` are `null` (status `200`, not `401`), since the landing page asks on every visit. The call also sets the `XSRF-TOKEN` cookie.
 
 ### POST /api/join/{inviteCode}
 

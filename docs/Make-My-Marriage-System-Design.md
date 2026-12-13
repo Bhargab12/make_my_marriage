@@ -59,7 +59,7 @@ Every document also has `createdAt`, and the ones people edit have `updatedAt`. 
 
 Every request except the landing page, the sign-in page, the public stream page and static files needs a Google session, and every API call checks the caller's role and approval status on the server.
 
-**Sign-in.** Spring Security's `oauth2Login` handles the Google redirect. On success, a handler upserts the `users` document by Google `sub` and keeps a server session (cookie `JSESSIONID`, `HttpOnly`, `Secure`, `SameSite=Lax`). Sessions are stored in MongoDB with Spring Session, so a Render restart does not sign everyone out. CSRF protection stays on, using a cookie token that React sends back in a header.
+**Sign-in.** Spring Security's `oauth2Login` handles the Google redirect. On success, a handler upserts the `users` document by Google `sub` and keeps a server session (cookie `SESSION`, `HttpOnly`, `Secure`, `SameSite=Lax`, 30 days). The session holds only our user id, never Google's tokens. Sessions are stored in MongoDB through Spring Session, so a Render restart does not sign everyone out. Spring Session 4 has no MongoDB module, so a small store in the `security` package (`MongoSessionRepository`) saves them; Spring Session's filter does the rest. CSRF protection stays on, using a cookie token that React sends back in a header.
 
 **First admin.** The env var `ADMIN_EMAIL` names the admin. The first time that Google account signs in, the app creates its `ADMIN` membership. The admin then adds the bride, groom and photographer by email; their memberships are created `APPROVED` and match on first sign-in.
 
@@ -180,7 +180,7 @@ Spring Boot serves the React files, and a fallback controller returns `index.htm
 | --- | --- | --- |
 | Render free instance sleeps | First visitor after 15 idle minutes waits about a minute | Accept for the portfolio; move to a paid instance for the weeks around the real wedding if needed |
 | Spring Boot on a small free instance | Slow start and memory pressure | Keep dependencies few, set `-Xmx`, lazy-init where safe |
-| Spring Session MongoDB on Spring Boot 4 | Boot 4 may no longer configure it automatically | Check when scaffolding; configure it by hand with `@EnableMongoHttpSession` if needed |
+| Spring Session MongoDB on Spring Boot 4 | Spring Session 4 dropped its MongoDB module (checked 13 December 2026) | Done: a small session store of our own on Spring Session's core, with a TTL index |
 | HEIC in non-Safari browsers | Conversion library adds weight and time on the phone | Load the converter only when a HEIC file is picked |
 | Lost or forwarded invite link | Strangers can request access | They stay pending until approved; rotate `inviteCode` if spam starts |
 | Approval workload on the couple | Many pending requests near the wedding | Bulk approve, family note, and pre-added emails skip the queue |

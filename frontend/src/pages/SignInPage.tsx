@@ -1,14 +1,18 @@
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
+import { GOOGLE_SIGN_IN_URL } from '../auth/me.ts'
 import { AuthLayout } from '../components/AuthLayout.tsx'
 import { buttonClasses } from '../components/button-styles.ts'
 import { GoogleLogo } from '../components/GoogleLogo.tsx'
+import { Icon } from '../components/Icon.tsx'
 import { LogoMark } from '../components/Logo.tsx'
 
-// From design/stitch/sign-in. Spring Security starts Google sign-in at this
-// path; it is a full page load, not a React Router link.
-const GOOGLE_SIGN_IN = '/oauth2/authorization/google'
+// From design/stitch/sign-in. "Continue with Google" is a full page load to
+// Spring Security, not a React Router link. Spring sends people back here with
+// ?error when sign-in fails or Google gives no verified email.
 
 export default function SignInPage() {
+  const [params] = useSearchParams()
+  const failed = params.has('error')
   return (
     <AuthLayout preview>
       <LogoMark className="mb-6 size-10" />
@@ -17,7 +21,16 @@ export default function SignInPage() {
         Use your Google account to continue to the wedding.
       </p>
 
-      <a href={GOOGLE_SIGN_IN} className={buttonClasses('google', 'lg', 'w-full gap-3')}>
+      {failed && (
+        <div role="alert" className="mb-6 flex items-start gap-3 rounded-lg border border-error/30 bg-error-container/40 p-4">
+          <Icon name="close" className="mt-0.5 size-5 text-error" />
+          <p className="font-body-sm text-body-sm text-on-error-container">
+            Sign-in didn&rsquo;t work. Please try again, using a Google account with a verified email.
+          </p>
+        </div>
+      )}
+
+      <a href={GOOGLE_SIGN_IN_URL} className={buttonClasses('google', 'lg', 'w-full gap-3')}>
         <GoogleLogo className="size-5" />
         <span>Continue with Google</span>
       </a>

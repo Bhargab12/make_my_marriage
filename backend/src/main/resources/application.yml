@@ -11,6 +11,16 @@ spring:
     mongodb:
       # Indexes are declared on the document classes and created at startup.
       auto-index-creation: true
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            # From the Google Cloud OAuth client. The placeholder lets the app start
+            # before backend/.env exists; sign-in itself needs the real values.
+            client-id: ${GOOGLE_CLIENT_ID:not-configured}
+            client-secret: ${GOOGLE_CLIENT_SECRET:not-configured}
+            scope: openid,profile,email
 
 server:
   port: ${PORT:8080}
@@ -19,13 +29,23 @@ server:
   forward-headers-strategy: framework
   servlet:
     session:
+      # Sessions live in MongoDB (security/MongoSessionRepository) and last 30 days
+      # after the last visit (database design, sessions).
+      timeout: 30d
       cookie:
         http-only: true
         secure: true
         same-site: lax
+        max-age: 30d
 
 management:
   endpoints:
     web:
       exposure:
         include: health
+
+app:
+  # The Google email that becomes the admin.
+  admin-email: ${ADMIN_EMAIL:}
+  # The site's address, for invite links.
+  base-url: ${APP_BASE_URL:http://localhost:5173}

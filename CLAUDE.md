@@ -17,7 +17,7 @@ Where they differ, the **Database and API designs win** over the System Design. 
 
 ## Status and build plan
 
-Phase 0 (skeleton) is done. Phases, in order: 1 sign-in and access (Google OAuth2, users, memberships, `/api/me`, CSRF, error format, wedding context, seeding, Spring Session MongoDB); 2 wedding, events, guests, join/approvals, members, RSVP; 3 wishes, tasks, expenses; 4 photos on R2; 5 public stream and demo; 6 hardening (CSV import, rate limit, backups, privacy page).
+Work goes one page at a time, each finished end to end (collections, API, tests, page wired up) before the next. Done: phase 0, the landing page, and sign-in (Google OAuth2, users, memberships, weddings seeding, `/api/me`, CSRF, error format, sessions in MongoDB). Phases, in order: 1 sign-in and access; 2 wedding, events, guests, join/approvals, members, RSVP; 3 wishes, tasks, expenses; 4 photos on R2; 5 public stream and demo; 6 hardening (CSV import, rate limit, backups, privacy page).
 
 Dependencies are added only in the phase that needs them: Spring Security and OAuth2 client arrive in phase 1, AWS SDK v2 `s3` in phase 4, `commons-csv` with CSV import. No Render, Google Cloud or R2 accounts exist yet.
 

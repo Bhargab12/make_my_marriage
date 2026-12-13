@@ -32,7 +32,7 @@ Two documents: the real wedding and the demo.
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `slug` | string | Yes | `real` or `demo`, unique |
-| `brideName`, `groomName` | string | Yes | Shown inside the site only, never to signed-out visitors |
+| `brideName`, `groomName` | string | No | Empty until the admin fills them in. Shown inside the site only, never to signed-out visitors |
 | `inviteCode` | string | Yes | 22-character random URL-safe token used in `/join/{inviteCode}`. Unique. Replaced when the admin rotates it |
 | `rsvpDeadline` | Date | No | One deadline for the whole wedding (PRD A7) |
 | `galleryShared` | boolean | Yes | Default `false`. Only the couple changes it |
@@ -188,7 +188,7 @@ Sixteen indexes cover every query the app runs; each one is declared on its Java
 | `expenses` | `weddingId, eventId, date` | No | Expense list and totals per event |
 | `wishes` | `weddingId, createdAt` | No | Guestbook, newest first |
 
-`tasks` has no index beyond `_id`. A wedding has at most a few hundred tasks, so a scan on `weddingId` is fast enough. The `sessions` collection from Spring Session adds its own expiry index.
+`tasks` has no index beyond `_id`. A wedding has at most a few hundred tasks, so a scan on `weddingId` is fast enough. The `sessions` collection adds its own expiry index on `expireAt`.
 
 ## Key queries
 
@@ -238,7 +238,7 @@ db.rsvps.aggregate([
 
 **Demo data.** A JSON file in the app's resources holds "Rahul's marriage": four events, about 40 guests with mixed RSVPs, about 20 photos, expenses, a partly ticked checklist and about 10 wishes. On start, the app loads it if the `demo` wedding does not exist. All demo names are made up. The demo photos are AI-generated images of no real person, uploaded once to R2 under the demo wedding's own prefix. Because the demo is `readOnly`, its data never changes and never mixes with the real wedding's.
 
-**Sessions.** Spring Session keeps login sessions in a `sessions` collection, which is not one of the ten app collections. Its TTL index removes each session 30 days after last use.
+**Sessions.** Login sessions live in a `sessions` collection, which is not one of the ten app collections. Each document has the session `_id`, `createdAt`, `lastAccessedAt`, `maxInactiveSeconds`, `expireAt` and the serialized session attributes (only our user id and the sign-in state, never Google's tokens). A TTL index on `expireAt` removes each session 30 days after last use.
 
 **Backups.** A nightly GitHub Actions job runs `mongodump` and stores the archive in a separate private R2 bucket, keeping the last 14 nights. Restoring is `mongorestore` into a fresh database.
 
